@@ -88,7 +88,7 @@ function Column({ images, y = 0 }) {
             className={styles.column}>
             {images.map((src, index) => {
                 return <div key={index} className={styles.imageContainer}>
-                    <img src={"/images/Poster/" + src} alt="image" />
+                    <img src={"/Portofolio/images/Poster/" + src} alt="image" />
                 </div>;
             })}
         </motion.div>);

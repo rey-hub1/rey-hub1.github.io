@@ -45,7 +45,7 @@ export default function PageIndex() {
 
 const Card = ({ icon, title, description }) => {
     return (
-        <div className="bg-Az-950 text-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center w-[170px] md:w-[280px]">
+        <div className="bg-Az-950 text-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center w-[150px] sm:w-[190px] md:w-[280px]">
             <div className="flex items-center justify-center rounded-full p-6 bg-[#1E2A2F] mb-4">
                 {icon}
             </div>
@@ -69,25 +69,25 @@ const Section1 = () => {
     const { scrollYProgress } = useScroll()
     const rotate = useTransform(scrollYProgress, [0, 1], [0, -60], )
     return (
-        <div ref={ref} className="flex relative items-center  content-center justify-center h-[61vh] md:h-[65vh] lg:h-[73vh] min-w-[100vw] pt-[1vh] pb-1 px-[4vw] md:px-0 ">
+        <div ref={ref} className="flex relative items-center  content-center justify-center min-h-[80vh] sm:min-h-0 min-w-[100vw] pt-[1vh] pb-1 px-[4vw] md:px-0 ">
             <div  className="absolute w-full z-0 min-h-[75vh] md:static md:opacity-100 opacity-30 md:w-[100vw] h-full  bottom-0 md:block">
                 {/* Gambar */}
                 {/* Bulet */}
-                <motion.img  src="/images/v2/HomeTop12.png"
+                <motion.img src={"/Portofolio/images/v2/HomeTop12.png" }
                     style={{ rotate }}
-                    className="absolute 
+                    className="hidden md:block absolute 
                      md:-bottom-[3%] 
                     bottom-[10%] lg:-bottom-[4%] 
                     -left-[30%] md:-left-[7%] lg:-left-[6%]    
-                    w-[60%] md:w-[52%] lg:w-[48%] xl:w-[43%]   " />
+                    w-[60%] md:w-[45%] lg:w-[41%] xl:w-[40%]   " />
                 {/* MUKA */}
-                <img src="/images/v2/HomeTop2.png"
+                <img src="/Portofolio/images/v2/HomeTop2.png"
                     className="absolute bottom-0 
                     left-[30%] md:left-0  
-                w-[0%] md:w-[35%] lg:w-[30%] xl:w-[28%] " />
-                {/* <img src="/images/v2/HomeTop2.png" className="w-full h-full object-cover rounded-lg" /> */}
+                w-[0%] md:w-[30%] lg:w-[27%] xl:w-[28%] " />
+                {/* <img src="/Portofolio/images/v2/HomeTop2.png" className="w-full h-full object-cover rounded-lg" /> */}
             </div>
-            {/* <img src="/images/v2/HomeTop.png" /> */}
+            {/* <img src="/Portofolio/images/v2/HomeTop.png" /> */}
             <div className="flex flex-col gap-2 mr-[8vw] mb-16 md:mb-1 z-10 ">
                 <h2 className="text-4xl tracking-wider">Hello!</h2>
                 <h2 className="text-4xl tracking-wider ">I’m Reyno Nawfal Ghaisan</h2>
@@ -137,7 +137,7 @@ function Section2() {
             ref={ref1}
             key="section2"
             style={{ y: bgY1 }}
-            className="relative flex flex-col lg:flex-row min-h-[0vh] lg:min-h-[100vh] bg-Az-920 items-center justify-center gap-[10vw] lg:justify-between lg:gap-[3vw] px-[8vw] pt-10 -mb-40"
+            className="relative flex flex-col lg:flex-row min-h-[0vh] lg:min-h-[100vh] bg-Az-920 items-center justify-center gap-[10vw] lg:justify-between lg:gap-[3vw] px-[8vw] pt-12 -mb-40"
         >
             {/* Button di atas gambar */}
             <button className="hidden md:block absolute z-10 text-2xl -top-5 -left-2 bg-[#2C4E48] text-white px-7 py-3 rounded-lg shadow-md font-semibold">
@@ -147,7 +147,7 @@ function Section2() {
                 /* KIRI / atas */
             }
             <div className="flex flex-row lg:flex-col ">
-                <div className="flex flex-row lg:flex-col gap-4">
+                <div className="flex flex-row lg:flex-col gap-4 md:gap-8 xl:gap-10 ">
                     <motion.div
                         variants={fadeInLeftAnim}
                         initial="initial"

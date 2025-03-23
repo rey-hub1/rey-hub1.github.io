@@ -49,7 +49,7 @@ const SmoothScrollHero = () => {
                 description="I&apos;m free just contact me if you need"
                 linkText="Contact Me"
                 linkTo="/contact"
-                imageSrc="/images/aboutme.jpg"
+                imageSrc="/Portofolio/images/aboutme.jpg"
             >
                 <div className="mt-5 flex items-center justify-between">
                     <a
@@ -145,7 +145,7 @@ const CenterImage = () => {
                 backgroundSize,
                 opacity,
                 backgroundImage:
-                    "url(/images/galaxy2.png)",
+                    "url(/Portofolio/images/galaxy2.png)",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
             }}
@@ -157,28 +157,28 @@ const ParallaxImages = () => {
     return (
         <div className="mx-auto max-w-5xl px-4 pt-[200px]">
             <ParallaxImg
-                src="/images/projek1.png"
+                src="/Portofolio/images/projek1.png"
                 alt="And example of a space launch"
                 start={-200}
                 end={200}
                 className="w-1/3"
             />
             <ParallaxImg
-                src="/images/projek1.png"
+                src="/Portofolio/images/projek1.png"
                 alt="An example of a space launch"
                 start={200}
                 end={-250}
                 className="mx-auto w-2/3"
             />
             <ParallaxImg
-                src="/images/projek1.png"
+                src="/Portofolio/images/projek1.png"
                 alt="Orbiting satellite"
                 start={-200}
                 end={200}
                 className="ml-auto w-1/3"
             />
             <ParallaxImg
-                src="/images/projek1.png"
+                src="/Portofolio/images/projek1.png"
                 start={0}
                 end={-500}
                 className="ml-24 w-5/12"

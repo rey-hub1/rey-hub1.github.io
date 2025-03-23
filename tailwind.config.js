@@ -9,7 +9,7 @@ export default {
       sm: "640px",
       md: "768px",
       lg: "980px", // Ganti `lg` ke ukuran baru
-      xl: "1280px",
+      xl: "1200px",
       "2xl": "1536px",
     },
     fontFamily: {
@@ -35,6 +35,9 @@ export default {
       // fontSize: {
       //   "5xl": ["1rem", { lineHeight: "1" }], // Kustom ukuran 2xl
       // },
+      screens: {
+        "h-md": { raw: "(min-height: 600px)" }, // Tambahkan breakpoint tinggi 600px
+      },
       spacing: {
         "px-sm": "4vw", // Mobile kecil (4% dari lebar layar)
         "px-md": "6vw", // Tablet (6% dari lebar layar)

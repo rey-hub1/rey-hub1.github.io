@@ -99,15 +99,15 @@ function Who() {
                         whileInView={{ x: 0, opacity: 1 }}
                     >
                         <Img3
-                            imgSrc="/images/about2.jpg"
+                            imgSrc="/Portofolio/images/about2.jpg"
                             className="w-56 absolute top-1/4 left-0"
                         />
                         <Img3
-                            imgSrc="/images/about1.jpg"
+                            imgSrc="/Portofolio/images/about1.jpg"
                             className="w-56 absolute bottom-8 right-0"
                         />
                         <Img3
-                            imgSrc="/images/about3.jpg"
+                            imgSrc="/Portofolio/images/about3.jpg"
                             className="w-52 absolute top-0 right-7"
                         />
                     </motion.div>

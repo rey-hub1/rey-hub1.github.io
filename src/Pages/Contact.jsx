@@ -7,7 +7,7 @@ export default function Contact() {
         <div className="min-h-full ">
             <div className="">
                 {/* Background Image */}
-                <img src="/images/hijau.jpeg"
+                <img src="/Portofolio/images/hijau.jpeg"
                     className="h-52 w-full object-cover opacity-15 rounded-b-7xl"
                     alt="Background"
                 />
