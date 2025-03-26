@@ -1,10 +1,57 @@
+import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import { BsInstagram } from "react-icons/bs";
 import { FaLinkedin } from "react-icons/fa";
 import { MdOutlineMail } from "react-icons/md";
+import { ToastContainer, toast, Slide } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 export default function Contact() {
+    const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+    const [loading, setLoading] = useState(false);
+    const [success, setSuccess] = useState(null);
+
+    const notifySuccess = () => toast.success("Successfully Sent", { position: "bottom-center", theme: "dark", transition: Slide });
+    const notifyError = () => toast.error("Error While Sending", { position: "bottom-center", theme: "dark", transition: Slide });
+
+
+    const handleChange = (e) => {
+        setForm({ ...form, [e.target.name]: e.target.value });
+    };
+
+    const sendEmail = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+
+        emailjs
+            .send(
+                "service_gis18kf", // Ganti dengan Service ID dari EmailJS
+                "template_yxj446i", // Ganti dengan Template ID dari EmailJS
+                {
+                    from_name: form.name,
+                    from_email: form.email,
+                    subject: form.subject,
+                    message: form.message,
+                },
+                "EWtshrg2jjMWtIw_t" // Ganti dengan Public Key dari EmailJS
+            )
+            .then(() => {
+                // setSuccess("Pesan berhasil dikirim!");
+                notifySuccess();
+                setForm({ name: "", email: "", subject: "", message: "" });
+            })
+            .catch(() => {
+                setSuccess("Gagal mengirim pesan. Coba lagi nanti.");
+                notifyError();
+            })
+            .finally(() => {
+                setLoading(false);
+            });
+    };
+
     return (
         <div className="min-h-full ">
+            <ToastContainer />
             <div className="">
                 {/* Background Image */}
                 <img src="/Portofolio/images/hijau.jpeg"
@@ -30,9 +77,9 @@ export default function Contact() {
                                         <div className="bg-[#b2ddd6] p-3 rounded-full flex items-center justify-center shrink-0">
                                             <MdOutlineMail size={25} className="text-Az-900" />
                                         </div>
-                                        <a href="mailto:info@example.com" className="text-sm ml-4">
+                                        <a href="mailto:reynonaufal2907@gmail.com" className="text-sm ml-4">
                                             <small className="block">Email</small>
-                                            <strong>info@example.com</strong>
+                                            <strong>reynonaufal2907@gmail.com</strong>
                                         </a>
                                     </li>
                                 </ul>
@@ -42,7 +89,6 @@ export default function Contact() {
                             <div className="mt-12">
                                 <h2 className="text-xl font-bold">Social Media</h2>
                                 <ul className="flex mt-4 space-x-4">
-                                    {/* SATU */}
                                     <a href="https://www.instagram.com/reyyn23/" target="_blank" rel="noopener noreferrer">
                                         <li className="bg-[#b2ddd6] p-3 rounded-full flex items-center justify-center shrink-0">
                                             <FaLinkedin size={25} className="text-Az-900" />
@@ -53,39 +99,56 @@ export default function Contact() {
                                             <BsInstagram size={25} className="text-Az-900" />
                                         </li>
                                     </a>
-                                    {/* Add more social icons as needed */}
                                 </ul>
                             </div>
                         </div>
 
                         {/* Contact Form */}
-                        <form className="ml-auto space-y-4 text-[#264948]">
+                        <form onSubmit={sendEmail} className="ml-auto space-y-4 text-[#264948]">
                             <input
                                 type="text"
+                                name="name"
+                                value={form.name}
+                                onChange={handleChange}
                                 placeholder="Your Name"
                                 className="w-full bg-[#f4f9f8] rounded-md py-2.5 px-4 border text-sm outline-blue-500"
+                                required
                             />
                             <input
                                 type="email"
+                                name="email"
+                                value={form.email}
+                                onChange={handleChange}
                                 placeholder="Your Email"
                                 className="w-full bg-[#f4f9f8] rounded-md py-2.5 px-4 border text-sm outline-blue-500"
+                                required
                             />
                             <input
                                 type="text"
+                                name="subject"
+                                value={form.subject}
+                                onChange={handleChange}
                                 placeholder="Subject"
                                 className="w-full bg-[#f4f9f8] rounded-md py-2.5 px-4 border text-sm outline-blue-500"
+                                required
                             />
                             <textarea
+                                name="message"
+                                value={form.message}
+                                onChange={handleChange}
                                 placeholder="Your Message"
                                 rows={6}
                                 className="w-full bg-[#f4f9f8] rounded-md px-4 border text-sm pt-2.5 outline-blue-500"
+                                required
                             ></textarea>
                             <button
                                 type="submit"
                                 className="bg-[#5aa79f] hover:bg-[#0b1919] hover:text-[#d9eeea] transition-all duration-200 rounded-md text-sm px-4 py-3 w-full mt-6"
+                                disabled={loading}
                             >
-                                Send Message
+                                {loading ? "Sending..." : "Send Message"}
                             </button>
+                            {success && <p className="text-sm mt-2">{success}</p>}
                         </form>
                     </div>
                 </div>

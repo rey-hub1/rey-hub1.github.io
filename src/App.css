@@ -1,5 +1,5 @@
 html {
-    @apply text-[13px] md:text-[14px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px];
+    @apply text-[13px] md:text-[14px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px] 3xl:text-[24px] 4xl:text-[27px];
     /* @apply text-[16px] ; */
   }
 

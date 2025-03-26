@@ -1,46 +1,40 @@
 /* eslint-disable react/prop-types */
-import Home from "./Pages/Home";
-import About from "./Pages/About";
-import { Routes, Route, useLocation } from "react-router-dom";
-import NotFound from "./Pages/NotFound";
-import './App.css';
-import Projects from "./Pages/Projects";
-import Contact from "./Pages/Contact";
-import Testing from "./Pages/Testing";
+
 import Navbar from "./Components/Navbar/Navbar";
-import { AnimatePresence } from "motion/react";
-import { motion } from "motion/react"
+import './App.css';
+import { AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion"
 import Footer from "./Components/Navbar/Footer";
 import { useEffect } from "react";
-import PulseLoader from "react-spinners/PulseLoader";
+import BarLoader from "react-spinners/BarLoader";
 import { useState } from "react";
+import AnimatedRoute from "./Components/AnimatedRoute";
 
 
 export default function App() {
-  const location = useLocation();
+  // const location = useLocation();
   const [loading, setLoading] = useState(false);
   useEffect(() => {
     setLoading(true)
     setTimeout(() => {
       setLoading(false)
-    }, 0);
+    }, 3000);
   }, [])
-  useEffect(() => {
-    window.scrollTo(0, 0); // Reset scroll ke atas
-  }, [location]);
+
   return (
-    <div className="font-['Roboto'] text-[#d9eeea]">
+    <div className="font-['Roboto'] text-Az-50">
       {
         loading ?
-          <div className="flex items-center justify-center h-screen">
-            <PulseLoader
+          <div className="flex relative items-center justify-center h-screen">
+            <BarLoader
+              height={2}
               color={"#5aa79f"}
               loading={loading}
               // cssOverride={override}
-              size={20}
               aria-label="Loading Spinner"
               data-testid="loader"
             />
+            <p className="absolute top-[78%] left-1/2 transform self-center text-center -translate-x-1/2 px-[10vw] text-xs w-[100%] " ><strong>Tips:</strong> <em>For the best experience, we recommend viewing this website on a desktop.</em></p>
           </div>
           :
           <motion.div
@@ -49,18 +43,11 @@ export default function App() {
             transition={{ duration: 2, ease: "easeInOut" }} // Durasi animasi 1.5 detik
 
           >
-            <Navbar />
-            <AnimatePresence >
-              <Routes location={location} key={location.pathname}>
-                <Route index element={<Home />} />
-                <Route path="about" element={<About />} />
-                <Route path="projects" element={<Projects />} />
-                <Route path="Test" element={<Testing />} />
-                <Route path="contact" element={<PageWrapper> <Contact /></PageWrapper>} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
+            <AnimatePresence mode="wait" >
+              <Navbar />
+              <AnimatedRoute />
+              {location.pathname !== "/contact" && <Footer></Footer>}
             </AnimatePresence>
-            {location.pathname !== "/contact" && <Footer></Footer> }
             {/* <Footer /> */}
           </motion.div>
       }
@@ -68,15 +55,4 @@ export default function App() {
   )
 }
 
-function PageWrapper({ children }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      // exit={{ opacity: 0 }}
-      transition={{ duration: 1.5 }}
-    >
-      {children}
-    </motion.div>
-  );
-}
+

@@ -6,11 +6,13 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     screens: {
-      sm: "640px",
-      md: "768px",
+      sm: "620px",
+      md: "738px",
       lg: "980px", // Ganti `lg` ke ukuran baru
       xl: "1200px",
       "2xl": "1536px",
+      "3xl": "1800px",
+      "4xl": "2000px",
     },
     fontFamily: {
       Poppins: ["Poppins", "sans-serif"],

@@ -15,12 +15,16 @@ import { FaSheetPlastic } from "react-icons/fa6";
 
 const SmoothScrollHero = () => {
     useEffect(() => {
-        document.documentElement.style.scrollBehavior = 'auto';
-
-        return () => {
-            document.documentElement.style.scrollBehavior = ''; // Reset ketika meninggalkan halaman
-        };
+        window.scrollTo(0, 0);
     }, []);
+
+        // useEffect(() => {
+        //     document.documentElement.style.scrollBehavior = 'auto';
+
+        //     return () => {
+        //         document.documentElement.style.scrollBehavior = ''; // Reset ketika meninggalkan halaman
+        //     };
+        // }, []);
     return (
         <>
 

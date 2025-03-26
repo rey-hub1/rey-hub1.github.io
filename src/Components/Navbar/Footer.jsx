@@ -13,9 +13,11 @@ export default function Footer() {
       }
         <div className="absolute bottom-0 right-0 z-0">
         <svg
-          width={60}  // Setengah dari 119
-          height={57} // Setengah dari 114
+          // Setengah dari 119
+         // Setengah dari 114
           viewBox="0 0 119 114"
+          className=" w-[50px] h-[48px] sm:w-[65px] sm:h-[61px]"
+
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
@@ -46,6 +48,8 @@ export default function Footer() {
         <svg
           width={65}
           height={61}
+          className=" w-[50px] h-[48px] sm:w-[65px] sm:h-[61px]"
+
           viewBox="0 0 95 91"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -71,11 +75,7 @@ export default function Footer() {
           </defs>
         </svg>
 </div> 
-
-      {
-        /* Content */
-        
-      }
+      {/* Content */    }
       
       <h2 className="relative text-2xl md:text-2xl font-bold text-white z-10">
         Let’s build something awesome together!

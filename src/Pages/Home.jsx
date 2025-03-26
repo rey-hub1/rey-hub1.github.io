@@ -13,10 +13,11 @@ import { useScroll, useTransform, motion } from "framer-motion";
 // import Lenis from "lenis";
 import Lenis from '@studio-freight/lenis'
 import { Button } from "../Components/Button/Button";
+import { Link } from "react-router-dom";
 
 
 
-export default function PageIndex() {
+function Home() {
     useEffect(() => {
         const lenis = new Lenis();
 
@@ -67,37 +68,49 @@ const ProjectCard = () => {
 const Section1 = () => {
     const ref = useRef(null)
     const { scrollYProgress } = useScroll()
-    const rotate = useTransform(scrollYProgress, [0, 1], [0, -60], )
+    const rotate = useTransform(scrollYProgress, [0, 1], [0, -60],)
+    {/* SEC 1 */ }
     return (
-        <div ref={ref} className="flex relative items-center  content-center justify-center min-h-[80vh] sm:min-h-0 min-w-[100vw] pt-[1vh] pb-1 px-[4vw] md:px-0 ">
-            <div  className="absolute w-full z-0 min-h-[75vh] md:static md:opacity-100 opacity-30 md:w-[100vw] h-full  bottom-0 md:block">
+        <div ref={ref} className="flex relative items-center gap-[8vw]   min-w-[100vw] pt-[2vh] pb-1  md:px-0 
+        h-[55vh] sm:h-[50vh]  md:h-[42vh] lg:h-[65vh] xl:h-[73vh]  ">
+            <motion.img src={"/Portofolio/images/v2/HomeTop12Invert.png"}
+                style={{ rotate }}
+                className="block md:hidden absolute 
+                    z-0
+                    -right-[40%]     
+                    w-[60%] md:w-[45%] lg:w-[41%] xl:w-[40%]   " />
+            {/* bungkus Gambar1  */}
+            <div className="w-[37%] z-0 h-full hidden md:static md:opacity-100 opacity-30  md:block">
+
                 {/* Gambar */}
                 {/* Bulet */}
-                <motion.img src={"/Portofolio/images/v2/HomeTop12.png" }
+
+                <motion.img src={"/Portofolio/images/v2/HomeTop12.png"}
                     style={{ rotate }}
                     className="hidden md:block absolute 
-                     md:-bottom-[3%] 
-                    bottom-[10%] lg:-bottom-[4%] 
+                    -bottom-2
                     -left-[30%] md:-left-[7%] lg:-left-[6%]    
                     w-[60%] md:w-[45%] lg:w-[41%] xl:w-[40%]   " />
                 {/* MUKA */}
                 <img src="/Portofolio/images/v2/HomeTop2.png"
-                    className="absolute bottom-0 
-                    left-[30%] md:left-0  
-                w-[0%] md:w-[30%] lg:w-[27%] xl:w-[28%] " />
-                {/* <img src="/Portofolio/images/v2/HomeTop2.png" className="w-full h-full object-cover rounded-lg" /> */}
+                    className="absolute 
+                    bottom-0
+                    left-[30%] md:-left-[1%] lg:-left-[1%] 
+                    w-[0%] md:w-[30%] lg:w-[27%] xl:w-[27%] " />
+
             </div>
             {/* <img src="/Portofolio/images/v2/HomeTop.png" /> */}
-            <div className="flex flex-col gap-2 mr-[8vw] mb-16 md:mb-1 z-10 ">
+            <div className="flex z-0 flex-grow  px-4 sm:w-[63%] flex-col gap-2  mb-16 md:mb-1  ">
                 <h2 className="text-4xl tracking-wider">Hello!</h2>
-                <h2 className="text-4xl tracking-wider ">I’m Reyno Nawfal Ghaisan</h2>
-                <p>A Software Engineering student passionate about tech, AI, and business. I love building websites, exploring AI, and creating random YouTube content. Always learning, always innovating.</p>
+                <h2 className="text-4xl tracking-wider  ">I’m Reyno Nawfal Ghaisan</h2>
+                <p className="w-[86%]" >A Software Engineering student passionate about tech, AI, and business. I love building websites, exploring AI, and creating random YouTube content. Always learning, always innovating.</p>
                 <div className="flex gap-4 w-full mt-1">
                     <Button className="">Contact Me</Button>
                     <Button variant="outline" className="" cv="true">Dowload CV</Button>
                 </div>
             </div>
-        </div>);
+        </div>
+    );
 }
 
 function Section2() {
@@ -109,7 +122,7 @@ function Section2() {
     });
 
 
-    const bgY1 = useTransform(scrollYProgress1, [0, 1], ["0", "-40%"]);
+    const bgY1 = useTransform(scrollYProgress1, [0, 1], ["0", "-20%"]);
 
     // Inview
     const fadeInAnim = {
@@ -137,7 +150,7 @@ function Section2() {
             ref={ref1}
             key="section2"
             style={{ y: bgY1 }}
-            className="relative flex flex-col lg:flex-row min-h-[0vh] lg:min-h-[100vh] bg-Az-920 items-center justify-center gap-[10vw] lg:justify-between lg:gap-[3vw] px-[8vw] pt-12 -mb-40"
+            className=" z-10 relative flex flex-col lg:flex-row min-h-[0vh] lg:py-[10vh] bg-Az-920 items-center justify-center gap-[10vw] lg:justify-between lg:gap-[3vw] px-[8vw] pt-12 -mb-40"
         >
             {/* Button di atas gambar */}
             <button className="hidden md:block absolute z-10 text-2xl -top-5 -left-2 bg-[#2C4E48] text-white px-7 py-3 rounded-lg shadow-md font-semibold">
@@ -186,7 +199,7 @@ function Section2() {
                 {/* <h2 className="text-4xl font-bold mb-1">
                 WHY SHOULD <span className="text-Az-200">ME?</span>
             </h2> */}
-                <TextAnimateHuruf className="text-4xl font-bold mb-1" >WHY SHOULD </TextAnimateHuruf>
+                <TextAnimateHuruf className="text-4xl font-bold mb-1" >Why Should me? </TextAnimateHuruf>
                 <TextAnimateKata className="leading-3 mb-3 " >I&apos;m not just a developer—I&apos;m a creative problem solver who loves
                     exploring AI, web development, and business. I combine technical skills
                     with a strategic mindset, always looking for ways to create impactful
@@ -203,14 +216,14 @@ function Section2() {
                 Let&apos;s build something great together!
             </p> */}
                 <Lengket className="mt-[1vw] w-fit">
-                    <Button variant="" className="" >Learn More About Me</Button>
+                    <Button variant="" className="" ><Link to={"/about"}>Learn More About Me</Link></Button>
                 </Lengket>
             </div>
         </motion.div>);
 }
 const Section3 = () => {
     return (
-        <div className="px-[8vw] w-screen bg-Az-950 pb-[30vh]">
+        <div className="px-[8vw] w-screen bg-Az-950 pb-[30vh] pt-[11vh]">
             {/* Title */}
             <div className="mb-6">
                 <p className="text-Az-300 text-sm">My Projects</p>
@@ -224,11 +237,12 @@ const Section3 = () => {
             </div>
 
             {/* See All Button */}
-            <div className="mt-6 text-right">
-                <a href="#" className="text-white font-semibold hover:underline">
-                    See All →
-                </a>
-            </div>
+            <Link className="mt-6 text-right text-white font-semibold hover:underline" to="/projects">
+                See All →
+            </Link>
         </div>
     );
 };
+
+
+export default Home;

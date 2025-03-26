@@ -6,11 +6,13 @@ import {
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react"
+import { AnimatePresence, motion } from "motion/react"
 
 const navigation = [
-    { name: "Home", 
-        path: "/" },
+    {
+        name: "Home",
+        path: "/"
+    },
     { name: "Projects", path: "/projects" },
     { name: "About Me", path: "/about" },
     { name: "Contact", path: "/contact" },
@@ -20,16 +22,25 @@ const navigation = [
 function classNames(...classes) {
     return classes.filter(Boolean).join(" ");
 }
+const menuVariants = {
+    hidden: { opacity: 1, y: -50 },
+    visible: { opacity: 1, y: 0, transition: { duration: .6, ease: "easeOut", type: "spring" } },
+    exit: { opacity: 1, y: -20, transition: { duration: 1.2, ease: "easeIn" } },
+};
+
+
+
+
 
 export default function Navbar() {
     const location = useLocation();
     return (
-        <Disclosure as="nav" className="text-sm text-[#f4f9f8] font-medium">
-            <div className="mx-auto max-w-7xl px-2 md:px-[8vw] lg:px-[8vw]">
-                <div className="relative flex h-16 items-center justify-between">
+        <Disclosure as="nav" className="relative text-sm text-Az-50 w-[100vw] font-medium bg-Az-950 z-40 ">
+            <div className="mx-auto px-0 md:px-[8vw] lg:px-[8vw] bg-Az-950 z-40 ">
+                <div className="relative flex h-16 items-center justify-between  bg-Az-950  -40">
                     {/* Mobile Menu Button */}
                     <div className="absolute inset-y-0 left-0 flex items-center md:hidden">
-                        <DisclosureButton className="group relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                        <DisclosureButton className="group relative inline-flex items-center  justify-center ml-[4vw] rounded-md p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
                             <Bars3Icon
                                 aria-hidden="true"
                                 className="block size-6 group-data-[open]:hidden"
@@ -42,7 +53,7 @@ export default function Navbar() {
                     </div>
 
                     {/* Main Content: Logo and Navigation */}
-                    <div className="flex flex-1 items-center justify-between">
+                    <div className="flex flex-1 items-center justify-between ">
                         {/* Logo */}
                         <div className="hidden md:flex shrink-0 items-center gap-2 text-2xl border-r pr-3 border-gray-300">
                             <svg
@@ -74,8 +85,8 @@ export default function Navbar() {
                                         key={item.name}
                                         to={item.path}
                                         className={classNames(
-                                            "hover:bg-[#d9eeea] hover:text-[#0b1919] hover:bg-opacity-80 rounded-md px-3 py-2 relative",
-                                            location.pathname === item.path ? "after:absolute after:left-0  after:bottom-0 after:w-full after:h-[2px] after:bg-[#f4f9f8] after:rounded-full" : ""
+                                            " hover:text-Az-100 hover:bg-opacity-80 rounded-md px-3 py-2 relative hover:after:absolute hover:after:left-0  hover:after:bottom-0 hover:after:w-full hover:after:h-[2px] hover:after:bg-Az-600 hover:after:z-0 hover:after:rounded-full",
+                                            location.pathname === item.path ? "after:absolute after:left-0  after:bottom-0 after:w-full after:h-[2px] after:bg-[#f4f9f8] after:rounded-full after:z-10" : ""
                                         )}
                                     >
                                         {item.name}
@@ -88,23 +99,35 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Menu */}
-            <DisclosurePanel className="md:hidden">
-                <div className="space-y-1 px-2 pb-3 pt-2">
-                    {navigation.map((item) => (
-                        <motion.DisclosureButton
-                            key={item.name}
-                            as={Link}
-                            to={item.path}
-                            on
-                            className={classNames(
-                                "text-gray-300 hover:bg-gray-700 hover:text-white block rounded-md px-3 py-2 text-base"
-                            )}
-                        >
-                            {item.name}
-                        </motion.DisclosureButton>
-                    ))}
-                </div>
-            </DisclosurePanel>
+            <AnimatePresence>
+
+                <DisclosurePanel>
+                    {({ open }) => (
+                            <motion.div
+                                initial="hidden"
+                                animate={open ? "visible" : "exit"}
+                                exit="exit"
+                                variants={menuVariants}
+                                
+                                className="absolute top-full left-0  bg-Az-900 md:hidden z-10 rounded-b-md "
+                            >
+                                <div className="space-y-1 w-[100vw] px-[4vw] pb-3 pt-2 z-10">
+                                    {navigation.map((item) => (
+                                        <Link
+                                            key={item.name}
+                                            to={item.path}
+                                            className="text-gray-300 hover:bg-gray-700 hover:text-white block rounded-md px-3 py-2 text-base"
+                                        >
+                                            {item.name}
+                                        </Link>
+                                    ))}
+                                </div>
+                            </motion.div>
+
+                    )}
+                </DisclosurePanel>
+            </AnimatePresence>
+
         </Disclosure>
     );
 }
