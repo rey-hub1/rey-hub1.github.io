@@ -6,6 +6,7 @@ import Projects from "../Pages/Projects";
 import Contact from "../Pages/Contact";
 import Testing from "../Pages/Testing";
 import { AnimatePresence, motion } from "framer-motion";
+import Footer from "./Navbar/Footer";
 
 function AnimatedRoute() {
     const location = useLocation();
@@ -17,9 +18,9 @@ function AnimatedRoute() {
                 <Route path="projects" element={<PageWrapper> <Projects /> </PageWrapper>} />
                 <Route path="Test" element={<PageWrapper> <Testing /> </PageWrapper>} />
                 <Route path="contact" element={<PageWrapper><Contact /></PageWrapper>} />
-                <Route path="*" element={<PageWrapper><NotFound /></PageWrapper>} />
-
+                <Route path="*" elemegnt={<PageWrapper><NotFound /></PageWrapper>} />
             </Routes>
+            {location.pathname !== "/contact" && <Footer></Footer>}
         </AnimatePresence>
     )
 }
@@ -40,7 +41,7 @@ const PageWrapper = ({ children }) => {
             <motion.div
                 className="fixed inset-0 z-50 bg-Az-920"
                 initial={{ height: "0%" }}
-                animate={{ height: ["0%", "100%","100%","100%", "0%"] }}
+                animate={{ height: ["0%", "100%", "100%", "100%", "0%"] }}
                 exit={{ height: "0%" }}
                 transition={{
                     duration: 1,

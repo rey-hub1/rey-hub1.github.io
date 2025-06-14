@@ -4,7 +4,7 @@ import Navbar from "./Components/Navbar/Navbar";
 import './App.css';
 import { AnimatePresence } from "framer-motion";
 import { motion } from "framer-motion"
-import Footer from "./Components/Navbar/Footer";
+// import Footer from "./Components/Navbar/Footer";
 import { useEffect } from "react";
 import BarLoader from "react-spinners/BarLoader";
 import { useState } from "react";
@@ -18,7 +18,7 @@ export default function App() {
     setLoading(true)
     setTimeout(() => {
       setLoading(false)
-    }, 3000);
+    }, 2000);
   }, [])
 
   return (
@@ -27,12 +27,14 @@ export default function App() {
         loading ?
           <div className="flex relative items-center justify-center h-screen">
             <BarLoader
-              height={2}
+              height={3}
+              width={170}
               color={"#5aa79f"}
               loading={loading}
               // cssOverride={override}
               aria-label="Loading Spinner"
               data-testid="loader"
+              // className="h-[100px]"
             />
             <p className="absolute top-[78%] left-1/2 transform self-center text-center -translate-x-1/2 px-[10vw] text-xs w-[100%] " ><strong>Tips:</strong> <em>For the best experience, we recommend viewing this website on a desktop.</em></p>
           </div>
@@ -46,7 +48,6 @@ export default function App() {
             <AnimatePresence mode="wait" >
               <Navbar />
               <AnimatedRoute />
-              {location.pathname !== "/contact" && <Footer></Footer>}
             </AnimatePresence>
             {/* <Footer /> */}
           </motion.div>

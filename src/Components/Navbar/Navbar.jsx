@@ -6,7 +6,7 @@ import {
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, motion } from "framer-motion"
 
 const navigation = [
     {
@@ -23,9 +23,9 @@ function classNames(...classes) {
     return classes.filter(Boolean).join(" ");
 }
 const menuVariants = {
-    hidden: { opacity: 1, y: -50 },
-    visible: { opacity: 1, y: 0, transition: { duration: .6, ease: "easeOut", type: "spring" } },
-    exit: { opacity: 1, y: -20, transition: { duration: 1.2, ease: "easeIn" } },
+    hidden: { opacity: 1, y: -140 },
+    visible: { opacity: 1, y: 0, transition: { duration: .6, ease: "easeOut", } },
+    exit: { opacity: 1, y: -140, transition: { duration: .6, ease: "easeIn" } },
 };
 
 
@@ -34,10 +34,11 @@ const menuVariants = {
 
 export default function Navbar() {
     const location = useLocation();
+     
     return (
         <Disclosure as="nav" className="relative text-sm text-Az-50 w-[100vw] font-medium bg-Az-950 z-40 ">
             <div className="mx-auto px-0 md:px-[8vw] lg:px-[8vw] bg-Az-950 z-40 ">
-                <div className="relative flex h-16 items-center justify-between  bg-Az-950  -40">
+                <div className="relative flex h-16 items-center justify-between  bg-Az-950  z-40">
                     {/* Mobile Menu Button */}
                     <div className="absolute inset-y-0 left-0 flex items-center md:hidden">
                         <DisclosureButton className="group relative inline-flex items-center  justify-center ml-[4vw] rounded-md p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
@@ -57,10 +58,11 @@ export default function Navbar() {
                         {/* Logo */}
                         <div className="hidden md:flex shrink-0 items-center gap-2 text-2xl border-r pr-3 border-gray-300">
                             <svg
-                                width="46"
-                                height="22"
+                                // width="46"
+                                // height="22"
                                 viewBox="0 0 46 22"
                                 fill="none"
+                                className="w-[36px] h-[16px] lg:w-[58px] lg:h-[31px] xl:w-[60px] xl:h-[32px] 2xl:w-[80px] 2xl:h-[44px] "
                                 xmlns="http://www.w3.org/2000/svg"
                             >
                                 <path
@@ -85,8 +87,10 @@ export default function Navbar() {
                                         key={item.name}
                                         to={item.path}
                                         className={classNames(
-                                            " hover:text-Az-100 hover:bg-opacity-80 rounded-md px-3 py-2 relative hover:after:absolute hover:after:left-0  hover:after:bottom-0 hover:after:w-full hover:after:h-[2px] hover:after:bg-Az-600 hover:after:z-0 hover:after:rounded-full",
-                                            location.pathname === item.path ? "after:absolute after:left-0  after:bottom-0 after:w-full after:h-[2px] after:bg-[#f4f9f8] after:rounded-full after:z-10" : ""
+                                            `hover:text-Az-100 transition-all after:content-[''] after:transition-all after:duration-300 hover:bg-opacity-80 rounded-md px-3 py-2 relative hover:after:absolute hover:after:left-0 hover:after:bottom-0 hover:after:w-full hover:after:h-[2px] hover:after:bg-Az-600 hover:after:z-0 hover:after:rounded-full`,
+                                            location.pathname === item.path
+                                                ? "after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-[#f4f9f8] after:rounded-full after:z-10"
+                                                : ""
                                         )}
                                     >
                                         {item.name}
@@ -99,17 +103,17 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Menu */}
-            <AnimatePresence>
 
-                <DisclosurePanel>
-                    {({ open }) => (
+            <DisclosurePanel static>
+                {({ open }) => (
+                    <AnimatePresence>
+                        {open && (
                             <motion.div
                                 initial="hidden"
-                                animate={open ? "visible" : "exit"}
+                                animate="visible"
                                 exit="exit"
                                 variants={menuVariants}
-                                
-                                className="absolute top-full left-0  bg-Az-900 md:hidden z-10 rounded-b-md "
+                                className="absolute top-full left-0 bg-Az-900 md:hidden z-10 rounded-b-md"
                             >
                                 <div className="space-y-1 w-[100vw] px-[4vw] pb-3 pt-2 z-10">
                                     {navigation.map((item) => (
@@ -123,10 +127,10 @@ export default function Navbar() {
                                     ))}
                                 </div>
                             </motion.div>
-
-                    )}
-                </DisclosurePanel>
-            </AnimatePresence>
+                        )}
+                    </AnimatePresence>
+                )}
+            </DisclosurePanel>
 
         </Disclosure>
     );

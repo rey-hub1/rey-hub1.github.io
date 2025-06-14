@@ -1,6 +1,5 @@
 /* eslint-disable no-unused-vars */
 // /* eslint-disable no-unused-vars */
-// import { motion } from "motion/react"
 import {
     FaDev,
     FaGithub,
@@ -74,7 +73,7 @@ function Who() {
         <motion.div
             ref={ref1}
             style={{ y: bgY1 }}
-            className="h-[55vh] lg:h-[75vh] xl:h-[88vh] pb-[5vh] max-h-[1250px] flex flex-col px-[8vw] pt-4 relative z-0 bg-Az-950 "
+            className="h-[70vh] md:h-[60vh] lg:h-[75vh] xl:h-[88vh] pb-[5vh] max-h-[1250px] flex flex-col px-[8vw] pt-4 relative z-0 bg-Az-950 "
         >
             <motion.p
                 ref={ref1}
