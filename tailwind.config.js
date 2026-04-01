@@ -6,7 +6,7 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     screens: {
-      sm: "620px",
+      sm: "610px",
       md: "738px",
       lg: "980px", // Ganti `lg` ke ukuran baru
       xl: "1200px",

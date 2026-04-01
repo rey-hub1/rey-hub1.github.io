@@ -6,25 +6,18 @@ import {
     useScroll,
     useTransform,
 } from "framer-motion";
-// import { SiSpacex } from "react-icons/si";
 import { useEffect, useRef } from "react";
+import { FaGithub } from "react-icons/fa";
 import { BsBraces } from "react-icons/bs";
-import { FaGithub, } from "react-icons/fa";
 import ProjectPotrait from "../utils/ProjectPotrait";
 import { FaSheetPlastic } from "react-icons/fa6";
+
 
 const SmoothScrollHero = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
 
-        // useEffect(() => {
-        //     document.documentElement.style.scrollBehavior = 'auto';
-
-        //     return () => {
-        //         document.documentElement.style.scrollBehavior = ''; // Reset ketika meninggalkan halaman
-        //     };
-        // }, []);
     return (
         <>
 
@@ -38,8 +31,8 @@ const SmoothScrollHero = () => {
                         //   syncTouch: true,
                     }}
                 >
-                    {/* <Nav /> */}
                     <div className="hidden lg:block  ">
+
                         <Hero />
                         <ProjectPotrait />
                     </div>
@@ -47,63 +40,10 @@ const SmoothScrollHero = () => {
                 </ReactLenis>
             </div>
 
-            {/* <HeroSplit
-                className=""
-                title="About Me"
-                description="I&apos;m free just contact me if you need"
-                linkText="Contact Me"
-                linkTo="/contact"
-                imageSrc="/Portofolio/images/aboutme.jpg"
-            >
-                <div className="mt-5 flex items-center justify-between">
-                    <a
-                        href="https://github.com/rey-hub1"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-white"
-                    >
-                        <FaGithub className="h-8 w-8" />
-                    </a>
-                    <a
-                        href="https://github.com/username"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-white"
-                    >
-                        <FaInstagram className="h-8 w-8" />
-                    </a>
-                    <a
-                        href="https://github.com/username"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-white"
-                    >
-                        <FaWhatsapp className="h-8 w-8" />
-                    </a>
-                </div>
-            </HeroSplit> */}
         </>
-
     );
 };
 
-// const Nav = () => {
-//     return (
-//         <nav className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between px-6 py-3 text-white">
-//             <SiSpacex className="text-3xl mix-blend-difference" />
-//             <button
-//                 onClick={() => {
-//                     document.getElementById("launch-schedule")?.scrollIntoView({
-//                         behavior: "smooth",
-//                     });
-//                 }}
-//                 className="flex items-center gap-1 text-xs text-zinc-400"
-//             >
-//                 LAUNCH SCHEDULE <FiArrowRight />
-//             </button>
-//         </nav>
-//     );
-// };
 
 const SECTION_HEIGHT = 1500;
 
@@ -149,7 +89,7 @@ const CenterImage = () => {
                 backgroundSize,
                 opacity,
                 backgroundImage:
-                    "url(/Portofolio/images/galaxy2.png)",
+                    "url(/images/galaxy2.png)",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
             }}
@@ -161,28 +101,28 @@ const ParallaxImages = () => {
     return (
         <div className="mx-auto max-w-5xl px-4 pt-[200px]">
             <ParallaxImg
-                src="/Portofolio/images/projek1.png"
+                src="/images/projek1.png"
                 alt="And example of a space launch"
                 start={-200}
                 end={200}
                 className="w-1/3"
             />
             <ParallaxImg
-                src="/Portofolio/images/projek1.png"
+                src="/images/projek1.png"
                 alt="An example of a space launch"
                 start={200}
                 end={-250}
                 className="mx-auto w-2/3"
             />
             <ParallaxImg
-                src="/Portofolio/images/projek1.png"
+                src="/images/projek1.png"
                 alt="Orbiting satellite"
                 start={-200}
                 end={200}
                 className="ml-auto w-1/3"
             />
             <ParallaxImg
-                src="/Portofolio/images/projek1.png"
+                src="/images/projek1.png"
                 start={0}
                 end={-500}
                 className="ml-24 w-5/12"
@@ -212,8 +152,11 @@ const ParallaxImg = ({ className, alt, src, start, end }) => {
             alt={alt}
             className={className}
             ref={ref}
+            loading="lazy"
+            decoding="async"
             style={{ transform, opacity }}
         />
+
     );
 };
 
@@ -227,7 +170,7 @@ const Schedule = () => {
                 initial={{ y: 48, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 transition={{ ease: "easeInOut", duration: 0.75 }}
-                className="mb-20 text-4xl font-black uppercase text-zinc-50"
+                className="mb-20 text-4xl font-bold  text-zinc-50"
             >
                 More Details
             </motion.h1>
@@ -241,11 +184,7 @@ const Schedule = () => {
                     <FaGithub className="ml-auto w-5 h-5" href="https://daisyui.com/components/button/" />
                 </a>
             </ScheduleItem>
-            <ScheduleItem title="Web Portofolio" date="HTML | CSS | Javascript" location="PROJECTS" >
-                <a href="https://daisyui.com/components/button/" className="ml-auto">
-                    <FaGithub className="ml-auto w-5 h-5" href="https://daisyui.com/components/button/" />
-                </a>
-            </ScheduleItem>
+
             <ScheduleItem title="Poster Design" date="FIGMA | PHOTOSHOP" location="PROJECTS" >
                 <a href="https://daisyui.com/components/button/" className="ml-auto">
                     <FaSheetPlastic className="ml-auto w-5 h-5" />

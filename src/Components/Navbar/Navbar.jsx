@@ -58,8 +58,6 @@ export default function Navbar() {
                         {/* Logo */}
                         <div className="hidden md:flex shrink-0 items-center gap-2 text-2xl border-r pr-3 border-gray-300">
                             <svg
-                                // width="46"
-                                // height="22"
                                 viewBox="0 0 46 22"
                                 fill="none"
                                 className="w-[36px] h-[16px] lg:w-[58px] lg:h-[31px] xl:w-[60px] xl:h-[32px] 2xl:w-[80px] 2xl:h-[44px] "
@@ -102,9 +100,9 @@ export default function Navbar() {
                 </div>
             </div>
 
-            {/* Mobile Menu */}
 
             <DisclosurePanel static>
+
                 {({ open }) => (
                     <AnimatePresence>
                         {open && (
@@ -113,7 +111,7 @@ export default function Navbar() {
                                 animate="visible"
                                 exit="exit"
                                 variants={menuVariants}
-                                className="absolute top-full left-0 bg-Az-900 md:hidden z-10 rounded-b-md"
+                                className="absolute top-full left-0 bg-Az-300 bg-opacity-15 backdrop-blur-md backdrop-saturate-100 md:hidden z-10 rounded-b-md"
                             >
                                 <div className="space-y-1 w-[100vw] px-[4vw] pb-3 pt-2 z-10">
                                     {navigation.map((item) => (
@@ -131,7 +129,7 @@ export default function Navbar() {
                     </AnimatePresence>
                 )}
             </DisclosurePanel>
-
         </Disclosure>
+
     );
 }

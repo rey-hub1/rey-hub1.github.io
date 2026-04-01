@@ -1,4 +1,3 @@
-// import React from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../Button/Button";
 
@@ -15,8 +14,6 @@ export default function Footer() {
         }
         <div className="absolute bottom-0 right-0 z-0">
           <svg
-            // Setengah dari 119
-            // Setengah dari 114
             viewBox="0 0 119 114"
             className=" w-[50px] h-[48px] sm:w-[65px] sm:h-[61px]"
 
@@ -83,15 +80,9 @@ export default function Footer() {
           Let’s build something awesome together!
         </h2>
         <p className="text-md text-gray-400 mt-2">Reach out if you have a project in mind.</p>
-        <Button className="mt-3">Contact Me</Button>
-
-        {
-          /* Contact Button */
-        }
-        {/* <Button text="Learn More About Me" variant="" className="w-2/6 mt-6" /> */}
-
-
+        <Button className="mt-3 mx-auto">Contact Me</Button>
       </div>
+
 
       {
         /* Footer Bottom */

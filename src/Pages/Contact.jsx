@@ -36,7 +36,6 @@ export default function Contact() {
                 "EWtshrg2jjMWtIw_t" // Ganti dengan Public Key dari EmailJS
             )
             .then(() => {
-                // setSuccess("Pesan berhasil dikirim!");
                 notifySuccess();
                 setForm({ name: "", email: "", subject: "", message: "" });
             })
@@ -54,9 +53,11 @@ export default function Contact() {
             <ToastContainer />
             <div className="">
                 {/* Background Image */}
-                <img src="/Portofolio/images/hijau.jpeg"
+                <img src="/images/hijau.jpeg"
                     className="h-[25vh] w-full object-cover opacity-15 rounded-b-7xl"
                     alt="Background"
+                    loading="lazy"
+                    decoding="async"
                 />
                 <div className="-mt-40 px-[4vw] lg:px-0">
                     {/* Contact Form Container */}
