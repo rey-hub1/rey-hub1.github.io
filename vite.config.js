@@ -7,11 +7,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default defineConfig({
-  plugins: [react()],
-  // base: "/Portofolio/",
-  resolve: {
-    alias: {
-      "@components": path.resolve(__dirname, "src/components"),
+    plugins: [react()],
+    // base: "/Portofolio/",
+    resolve: {
+        alias: {
+            "@components": path.resolve(__dirname, "src/components"),
+        },
     },
-  },
 });

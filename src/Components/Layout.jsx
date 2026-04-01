@@ -4,7 +4,7 @@ import AppContent from "./AppContent";
 
 const Layout = () => {
     return (
-        <div className="font-['Roboto']">
+        <div className="font-sans">
 
             <Navbar />
             <AppContent >

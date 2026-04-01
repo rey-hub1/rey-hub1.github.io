@@ -455,7 +455,7 @@ function KataKata() {
       " "
     );
   return (
-    <div className="min-h-[90vh] flex justify-center items-center font-['Poppins']">
+    <div className="min-h-[90vh] flex justify-center items-center font-sans">
       <div className="App text-3xl text center">
         {text.map((el, i) => (
           <motion.span

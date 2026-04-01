@@ -3,7 +3,9 @@
 @tailwind utilities;
 
 body {
+  @apply font-sans;
   background-color: #0b1919;
   min-height: 100vh;
   min-width: 100vw;
 }
+

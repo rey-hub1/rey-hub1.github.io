@@ -57,7 +57,7 @@ function AnimatedRoute() {
         />
         <Route
           path="*"
-          elemegnt={
+          element={
             <PageWrapper>
               <NotFound />
             </PageWrapper>
@@ -68,6 +68,7 @@ function AnimatedRoute() {
   );
 }
 const PageWrapper = ({ children }) => {
+  const location = useLocation();
   return (
     <AnimatePresence mode="wait">
       <motion.div
@@ -77,6 +78,7 @@ const PageWrapper = ({ children }) => {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.1, delay: 0.5, ease: [1, -0.02, 1, -0.01] }}
       >
+
         {children}
       </motion.div>
 

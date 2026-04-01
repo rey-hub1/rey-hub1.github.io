@@ -25,7 +25,7 @@ export default function Hero({ className = "" }) {
                         className="mb-5 font-black text-center text-6xl sm:text-8xl "
                     >
                         REYNO</h1>
-                    <p className="mb-5 mx-auto items-center justify-center sm:text-base text-justify md:text-center md:w-full w-11/12  text-sm font-['Poppins']">
+                    <p className="mb-5 mx-auto items-center justify-center sm:text-base text-justify md:text-center md:w-full w-11/12  text-sm font-sans">
                         An enthusiastic learner who is passionate about technology and innovation. Always trying to turn ideas into impactful and useful solutions.
                     </p>
                     <div className="flex justify-evenly md:justify-center gap-2">

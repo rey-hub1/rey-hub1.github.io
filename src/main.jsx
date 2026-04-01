@@ -14,5 +14,5 @@ createRoot(document.getElementById("root")).render(
                 </Routes>
             </Router>
         </ScreenSizeGuard>
-    </StrictMode>
+    </StrictMode>,
 );
