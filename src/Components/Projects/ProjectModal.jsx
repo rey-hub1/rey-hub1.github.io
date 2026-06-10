@@ -17,7 +17,7 @@ export default function ProjectModal({ project, onClose }) {
           >
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-20 p-2 text-ink hover:text-accent transition-colors duration-300 bg-bg/80 backdrop-blur-sm rounded-full border border-line"
+              className="cursor-target absolute top-4 right-4 z-20 p-2 text-ink hover:text-accent bg-bg/80 backdrop-blur-sm rounded-none border-2 border-line shadow-[2px_2px_0_0_currentColor] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none transition-all duration-100"
             >
               <FiX size={22} />
             </button>
@@ -61,7 +61,7 @@ export default function ProjectModal({ project, onClose }) {
                   href={project.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-accent font-semibold uppercase tracking-wider text-sm hover:underline transition-colors duration-300"
+                  className="cursor-target inline-flex items-center gap-2 text-accent font-display uppercase tracking-wider text-sm hover:underline transition-colors duration-300"
                 >
                   Visit Project <FiArrowRight />
                 </a>

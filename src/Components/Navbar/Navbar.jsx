@@ -6,6 +6,7 @@ import {
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence, motion } from "framer-motion"
 import ThemeToggle from "../ThemeToggle";
+import GlassSurface from "../GlassSurface";
 
 const navigation = [
     { name: "Home", id: "home" },
@@ -22,11 +23,12 @@ const menuVariants = {
 
 export default function Navbar() {
     return (
-        <Disclosure as="nav" className="sticky top-0 z-40 w-full border-b border-line bg-bg/80 backdrop-blur transition-colors duration-300">
-            <div className="mx-auto px-[6vw] md:px-[8vw]">
-                <div className="relative flex h-16 items-center justify-between">
+        <Disclosure as="nav" className="fixed top-6 inset-x-0 mx-auto z-40 w-[92vw] max-w-4xl transition-colors duration-300">
+            <GlassSurface width="100%" height="100%" borderRadius={24} opacity={0.5} blur={16}>
+                <div className="w-full px-6 md:px-8">
+                    <div className="relative flex h-16 items-center justify-between">
                     {/* Logo */}
-                    <a href="#home" className="font-display text-xl font-medium text-ink transition-colors duration-300">
+                    <a href="#home" className="cursor-target font-display text-xl font-medium text-ink transition-colors duration-300">
                         Reyno<span className="text-accent">.</span>
                     </a>
 
@@ -36,7 +38,7 @@ export default function Navbar() {
                             <a
                                 key={item.name}
                                 href={`#${item.id}`}
-                                className="text-sm font-medium text-ink transition-colors duration-300 hover:text-accent"
+                                className="cursor-target text-[10px] md:text-xs font-display uppercase tracking-widest text-ink transition-all duration-300 hover:text-accent hover:-translate-y-0.5"
                             >
                                 {item.name}
                             </a>
@@ -47,7 +49,7 @@ export default function Navbar() {
                     {/* Mobile Controls */}
                     <div className="flex items-center gap-2 md:hidden">
                         <ThemeToggle />
-                        <DisclosureButton className="group relative inline-flex items-center justify-center rounded-full p-2 text-ink transition-colors duration-300 hover:text-accent focus:outline-none">
+                        <DisclosureButton className="cursor-target group relative inline-flex items-center justify-center rounded-none border-2 border-line p-2 text-ink transition-all duration-300 hover:border-accent hover:text-accent focus:outline-none shadow-[2px_2px_0_0_currentColor] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none">
                             <Bars3Icon
                                 aria-hidden="true"
                                 className="block size-6 group-data-[open]:hidden"
@@ -70,15 +72,15 @@ export default function Navbar() {
                                 animate="visible"
                                 exit="exit"
                                 variants={menuVariants}
-                                className="md:hidden border-t border-line bg-bg transition-colors duration-300"
+                                className="md:hidden border-t border-line/30 transition-colors duration-300"
                             >
-                                <div className="flex flex-col gap-1 px-[6vw] py-4">
+                                <div className="flex flex-col gap-1 py-4">
                                     {navigation.map((item) => (
                                         <DisclosureButton
                                             key={item.name}
                                             as="a"
                                             href={`#${item.id}`}
-                                            className="rounded-md px-2 py-2 text-base font-medium text-ink transition-colors duration-300 hover:text-accent"
+                                            className="cursor-target rounded-none px-2 py-2 text-xs font-display uppercase tracking-widest text-ink transition-all duration-300 hover:text-accent hover:translate-x-1"
                                         >
                                             {item.name}
                                         </DisclosureButton>
@@ -89,6 +91,7 @@ export default function Navbar() {
                     </AnimatePresence>
                 )}
             </DisclosurePanel>
+            </GlassSurface>
         </Disclosure>
     );
 }

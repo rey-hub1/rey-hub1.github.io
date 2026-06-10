@@ -1,19 +1,19 @@
 # Deployment: GitHub Pages + clean URLs
 
-Site deploys to `https://rey-hub1.github.io/Portofolio/`. Uses BrowserRouter (no `#` in URLs).
+Site deploys to `https://rey-hub1.github.io/` or custom domain. Uses BrowserRouter (no `#` in URLs).
 
 ## Key files
-- `vite.config.js` — `base: "/Portofolio/"`
-- `src/main.jsx` — `<BrowserRouter basename="/Portofolio/">`
-- `public/404.html` — rafgraph spa-github-pages redirect (`pathSegmentsToKeep = 1`)
+- `vite.config.js` — `base: "/"`
+- `src/main.jsx` — `<BrowserRouter basename="/">`
+- `public/404.html` — rafgraph spa-github-pages redirect (`pathSegmentsToKeep = 0`)
 - `index.html` — inline decoder script in `<head>`, runs before `main.jsx` mounts
 - `.github/workflows/main.yml` — Actions build+deploy on push to `V2`
 - `package.json` — `npm run deploy` (gh-pages -d dist)
 
 ## How it works
-1. GitHub Pages serves `404.html` for any unknown path (e.g. `/Portofolio/admin` on refresh).
-2. `404.html` rewrites the URL into `/Portofolio/?/admin` and redirects.
-3. `index.html`'s decoder script reads that query string before React mounts, calls `history.replaceState` to restore `/Portofolio/admin`.
+1. GitHub Pages serves `404.html` for any unknown path (e.g. `/admin` on refresh).
+2. `404.html` rewrites the URL into `/?/admin` and redirects.
+3. `index.html`'s decoder script reads that query string before React mounts, calls `history.replaceState` to restore `/admin`.
 4. React Router then renders the correct route normally.
 
 ## Gotchas

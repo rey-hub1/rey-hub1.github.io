@@ -72,7 +72,7 @@ const ProjectsSection = () => {
           {projects.length > PREVIEW_COUNT && (
             <button
               onClick={() => setShowAllModal(true)}
-              className="mt-10 text-right text-ink font-semibold hover:text-accent transition-colors duration-300 block ml-auto"
+              className="cursor-target mt-10 text-right text-ink font-display text-xs uppercase tracking-widest hover:text-accent transition-colors duration-300 block ml-auto"
             >
               See All &rarr;
             </button>

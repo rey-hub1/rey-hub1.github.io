@@ -101,9 +101,9 @@ export default function ContactSection() {
                         {/* Email */}
                         <a
                             href="mailto:reynonaufal2907@gmail.com"
-                            className="group inline-flex items-center gap-3 mb-12 w-fit"
+                            className="cursor-target group inline-flex items-center gap-3 mb-12 w-fit"
                         >
-                            <span className="flex items-center justify-center w-11 h-11 rounded-full border border-line group-hover:border-accent group-hover:text-accent transition-colors duration-300 shrink-0">
+                            <span className="flex items-center justify-center w-11 h-11 rounded-none border-2 border-line group-hover:border-accent group-hover:text-accent transition-colors duration-300 shrink-0">
                                 <MdOutlineMail size={20} />
                             </span>
                             <span className="text-base md:text-lg group-hover:text-accent transition-colors duration-300">
@@ -124,7 +124,7 @@ export default function ContactSection() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={label}
-                                        className="flex items-center justify-center w-11 h-11 rounded-full border border-line text-ink hover:border-accent hover:text-accent transition-colors duration-300"
+                                        className="cursor-target flex items-center justify-center w-11 h-11 rounded-none border-2 border-line text-ink transition-all duration-100 hover:border-accent hover:text-accent shadow-[2px_2px_0_0_currentColor] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none"
                                     >
                                         <Icon className="text-lg" />
                                     </a>

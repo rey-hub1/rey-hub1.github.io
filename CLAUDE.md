@@ -5,7 +5,7 @@ Personal portfolio website (Reyno Nawfal Ghaisan) — single-page React + Vite a
 ## Stack
 - React 18 + Vite 5, React Router v6 (BrowserRouter)
 - Styling: Tailwind CSS (CSS-var color tokens, dark mode via `class`, custom screen breakpoints) + DaisyUI (themes disabled)
-- Animation: Framer Motion (smooth scroll via plain CSS `scroll-behavior`)
+- Animation: Framer Motion (smooth scroll), React Bits (DotField, GlassSurface, ShuffleText, GlareHover, GradualBlur), `react-theme-switch-animation`
 - Backend: Supabase (`@supabase/supabase-js`) — `projects` table, Supabase Auth for admin
 - Other: EmailJS (contact form), react-toastify, react-icons, react-spinners
 
@@ -35,14 +35,13 @@ Personal portfolio website (Reyno Nawfal Ghaisan) — single-page React + Vite a
 
 ## Conventions
 - Color tokens: `bg`/`ink`/`surface`/`muted`/`line`/`accent`/`accent-soft` (CSS vars, see `context/design-system.md`) — don't reintroduce hardcoded hex or the old `Az-*` palette
-- Fonts: `font-display` = Fraunces (headings), `font-sans`/body = Manrope
+- Fonts: `font-display` = Silkscreen (headings), `font-sans`/body = Space Grotesk
 - Nav links are anchors (`<a href="#section-id">`), not router `<Link>` — site is single-page except `/admin*`
 
 ## Gotchas
-- Theme: `<html>` gets a `dark` class toggled by `ThemeProvider` (`src/context/ThemeContext.jsx`), persisted in `localStorage('theme')`; inline script in `index.html` applies it pre-paint to avoid flash
-- `vite.config.js` sets `base: "/Portofolio/"` and `main.jsx` uses `<Router basename="/Portofolio/">` — required for GitHub Pages
-- `public/404.html` + decoder script in `index.html` make deep links (e.g. `/admin`) work on GitHub Pages refresh — don't remove
-- EventPopup only shows on `/`, throttled via `localStorage` (`lastSeenEventPopup`)
+- Theme: `<html>` gets a `dark` class toggled by `ThemeProvider` (`src/context/ThemeContext.jsx`), persisted in `localStorage('theme')`; inline script in `index.html` applies it pre-paint to avoid flash. Transition uses `react-theme-switch-animation`.
+- `vite.config.js` sets `base: "/"` and `main.jsx` uses `<Router basename="/">` — modified for clean root URL (removed `/Portofolio/`).
+- `public/404.html` + decoder script in `index.html` make deep links (e.g. `/admin`) work on GitHub Pages refresh (`pathSegmentsToKeep` is 0).
 - Navbar/Footer hidden on `/admin*` routes (see `App.jsx`)
 - `.env` (VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY) required for project data + admin login — see `.env.example`
 

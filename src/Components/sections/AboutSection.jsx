@@ -14,6 +14,7 @@ import { SiAffinitydesigner } from "react-icons/si";
 import TextAnimateKata from "../../utils/TextAnimateKata";
 import Lengket from "../../utils/Lengket";
 import { Button } from "../Button/Button";
+import GlareHover from "../GlareHover";
 
 const fadeInAnim = {
   initial: { opacity: 0, y: 10 },
@@ -41,14 +42,12 @@ const Card = ({ icon, title, description }) => {
 const Img3 = ({ imgSrc = "", className = "", alt = "" }) => {
   return (
     <motion.img
-      initial={{ scale: 1, filter: "grayscale(100%)" }}
+      initial={{ scale: 1 }}
       src={imgSrc}
       alt={alt}
       loading="lazy"
       decoding="async"
-      className={`border border-line ${className}`}
-      whileHover={{ scale: 1.02, filter: "grayscale(0%)" }}
-      transition={{ type: "spring" }}
+      className={`cursor-target border border-line ${className}`}
     />
   );
 };
@@ -56,7 +55,7 @@ const Img3 = ({ imgSrc = "", className = "", alt = "" }) => {
 const ButtonSosmed = ({ child, url, className }) => {
   return (
     <button
-      className={`flex items-center justify-center gap-2 border border-line text-ink px-4 py-2.5 mt-3 text-sm rounded-full transition-colors duration-300 hover:border-accent hover:text-accent ${className}`}
+      className={`cursor-target flex items-center justify-center gap-2 border-2 border-line text-ink px-4 py-2.5 mt-3 text-[10px] md:text-xs font-display uppercase tracking-widest rounded-none transition-all duration-100 hover:border-accent hover:text-accent shadow-[2px_2px_0_0_currentColor] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none ${className}`}
       onClick={() => {
         window.open(url);
       }}
@@ -123,7 +122,7 @@ const AboutSection = () => {
             viewport={{ amount: 0.7, once: true }}
             transition={{ duration: 1.2, delay: 0.4 }}
           >
-            My Skills
+            About Me
           </motion.p>
           <motion.h2
             className="font-display text-ink text-4xl md:text-6xl leading-[1.1] tracking-tight mb-6 transition-colors duration-300"
@@ -144,9 +143,9 @@ const AboutSection = () => {
             ever-evolving tech world. Let&apos;s build something great together!
           </TextAnimateKata>
 
-          <Lengket className="mt-10 w-fit">
+          <div className="mt-10 w-fit">
             <Button onClick={scrollToProjects}>See My Work</Button>
-          </Lengket>
+          </div>
         </div>
       </motion.div>
 
@@ -166,41 +165,35 @@ const AboutSection = () => {
         </h2>
 
         <div className="flex flex-col sm:flex-row gap-10 sm:gap-16 items-start">
-          {/* Image collage - desktop */}
+          {/* Single Image - desktop */}
           <motion.div
-            className="basis-5/12 relative h-[320px] lg:h-[420px] hidden md:block shrink-0"
+            className="basis-5/12 relative hidden md:block shrink-0"
             initial={{ scale: 1, opacity: 0 }}
             transition={{ type: "spring" }}
             viewport={{ once: false, amount: 0.4 }}
             exit={{ x: "-10vw", opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
           >
-            <Img3
-              imgSrc="/images/about2.jpg"
-              className="w-[52%] lg:w-[53%] xl:w-[53%] absolute top-1/4 left-0 object-cover"
-              alt="About illustration 2"
-            />
-            <Img3
-              imgSrc="/images/about1.jpg"
-              className="w-[55%] lg:w-[53%] xl:w-[50%] absolute bottom-0 right-0 object-cover"
-              alt="About illustration 1"
-            />
-            <Img3
-              imgSrc="/images/about3.jpg"
-              className="w-[45%] lg:w-[50%] xl:w-[50%] absolute top-0 right-[3%] object-cover"
-              alt="About illustration 3"
-            />
+            <GlareHover width="100%" height="auto" background="transparent" borderRadius="0">
+              <Img3
+                imgSrc="/images/about1.jpg"
+                className="w-full h-auto object-contain border-none"
+                alt="Reyno Nawfal"
+              />
+            </GlareHover>
           </motion.div>
 
           {/* Mobile layout */}
           <div className="md:hidden flex flex-col w-full">
             <div className="flex justify-between gap-6 items-center mb-6">
-              <div className="w-[55%] sm:w-[45%] aspect-square overflow-hidden">
-                <Img3
-                  imgSrc="/images/aboutme.jpg"
-                  className="object-cover w-full h-full"
-                  alt="Reyno Nawfal"
-                />
+              <div className="w-[55%] sm:w-[45%]">
+                <GlareHover width="100%" height="auto" background="transparent" borderRadius="0">
+                  <Img3
+                    imgSrc="/images/aboutme.jpg"
+                    className="w-full h-auto object-contain border-none"
+                    alt="Reyno Nawfal"
+                  />
+                </GlareHover>
               </div>
               <h3 className="font-display text-2xl tracking-tight transition-colors duration-300">
                 Reyno Nawfal Ghaisan
@@ -287,94 +280,6 @@ const AboutSection = () => {
         </div>
       </div>
 
-      {/* Skills */}
-      <div className="max-w-6xl mx-auto px-6 md:px-12 py-24 md:py-32 lg:py-40 border-t border-line transition-colors duration-300">
-        <p className="font-display italic text-accent text-lg md:text-xl mb-4 transition-colors duration-300">
-          Capabilities
-        </p>
-        <h2 className="font-display text-ink text-4xl md:text-6xl leading-[1.1] tracking-tight mb-4 transition-colors duration-300">
-          Skills
-        </h2>
-        <p className="text-muted max-w-xl leading-relaxed transition-colors duration-300">
-          Some skills that I have mastered to provide high quality solutions.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12">
-          <div className="flex flex-col gap-3 items-start border border-line p-6 transition-colors duration-300">
-            <MdOutlineWeb className="text-accent" size="2em" />
-            <p className="font-display text-lg tracking-tight transition-colors duration-300">
-              Front End Developer
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 items-start border border-line p-6 transition-colors duration-300">
-            <FaPython className="text-accent" size="2em" />
-            <p className="font-display text-lg tracking-tight transition-colors duration-300">
-              Python
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 items-start border border-line p-6 transition-colors duration-300">
-            <SiAffinitydesigner className="text-accent" size="2em" />
-            <p className="font-display text-lg tracking-tight transition-colors duration-300">
-              Design UI &amp; UX
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-20">
-          <div>
-            <h3 className="font-display text-xl tracking-tight mb-1 transition-colors duration-300">
-              Language / Library / Framework
-            </h3>
-            <div className="h-px w-12 bg-accent mb-6"></div>
-            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-y-3 gap-x-4">
-              {[
-                "HTML",
-                "CSS",
-                "Python",
-                "Javascript",
-                "Bootstrap",
-                "Tailwind",
-                "React",
-                "Jquery",
-                "Php",
-                "Framer",
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="text-muted hover:text-accent cursor-default transition-colors duration-300"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-display text-xl tracking-tight mb-1 transition-colors duration-300">
-              Software / Tools
-            </h3>
-            <div className="h-px w-12 bg-accent mb-6"></div>
-            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-y-3 gap-x-4">
-              {[
-                "Visual Studio Code",
-                "Intelij",
-                "Figma",
-                "Canva",
-                "Capcut",
-                "Adobe After Effect",
-                "Adobe Photoshop",
-                "Postman",
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="text-muted hover:text-accent cursor-default transition-colors duration-300"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
 
       {/* Experience */}
       <div className="max-w-6xl mx-auto px-6 md:px-12 py-24 md:py-32 lg:py-40 border-t border-line transition-colors duration-300">
@@ -397,7 +302,7 @@ const AboutSection = () => {
           viewport={{ once: false, amount: 0.4 }}
           transition={{ duration: 0.6, ease: "easeInOut" }}
         >
-          <li className="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-2 md:gap-8 py-8 border-t border-line transition-colors duration-300">
+          <li className="cursor-target grid grid-cols-1 md:grid-cols-[120px_1fr] gap-2 md:gap-8 py-8 border-t border-line transition-colors duration-300 hover:bg-surface/30">
             <time className="font-display italic text-accent text-lg transition-colors duration-300">
               2023
             </time>
@@ -410,7 +315,7 @@ const AboutSection = () => {
               </p>
             </div>
           </li>
-          <li className="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-2 md:gap-8 py-8 border-t border-b border-line transition-colors duration-300">
+          <li className="cursor-target grid grid-cols-1 md:grid-cols-[120px_1fr] gap-2 md:gap-8 py-8 border-t border-b border-line transition-colors duration-300 hover:bg-surface/30">
             <time className="font-display italic text-accent text-lg transition-colors duration-300">
               2024
             </time>

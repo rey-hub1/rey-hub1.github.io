@@ -1,4 +1,5 @@
 import { Button } from "../Button/Button";
+import ShuffleText from "../ShuffleText";
 
 const HeroSection = () => {
   const scrollToContact = () => {
@@ -15,9 +16,9 @@ const HeroSection = () => {
       </p>
 
       <h1 className="font-display text-ink text-5xl sm:text-6xl md:text-8xl leading-[1.05] tracking-tight transition-colors duration-300">
-        Reyno Nawfal
+        <ShuffleText text="Reyno Nawfal" duration={1000} />
         <br />
-        <span className="italic text-accent">Ghaisan</span>
+        <ShuffleText text="Ghaisan" duration={1000} delay={500} className="italic text-accent" />
       </h1>
 
       <p className="text-muted text-base md:text-lg max-w-xl mt-8 leading-relaxed transition-colors duration-300">

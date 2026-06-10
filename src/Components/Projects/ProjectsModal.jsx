@@ -22,7 +22,7 @@ export default function ProjectsModal({ open, projects, onClose, onSelectProject
               </h2>
               <button
                 onClick={onClose}
-                className="absolute -top-2 right-0 md:-right-2 p-2 text-muted hover:text-accent transition-colors duration-300"
+                className="cursor-target absolute -top-2 right-0 md:-right-2 p-2 text-muted border-2 border-line rounded-none shadow-[2px_2px_0_0_currentColor] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none hover:text-accent transition-all duration-100"
               >
                 <FiX size={28} />
               </button>

@@ -1,10 +1,10 @@
 export const Button = ({ children, variant, className, cv = null, onClick = null, type = "button", disabled = false }) => {
   const baseClasses =
-    "px-7 py-2.5 text-sm rounded-full transition-colors duration-200 font-medium flex flex-row items-center gap-2";
+    "cursor-target px-6 py-3 text-xs sm:text-sm rounded-none border-2 sm:border-[3px] transition-all duration-100 font-display flex flex-row items-center justify-center gap-2 uppercase tracking-widest shadow-[4px_4px_0_0_currentColor] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0_0_currentColor] active:translate-y-[4px] active:translate-x-[4px] active:shadow-none";
 
-  const solidClasses = "bg-ink text-bg hover:bg-accent hover:text-white";
+  const solidClasses = "bg-ink border-ink text-bg hover:bg-accent hover:border-accent hover:text-bg";
   const outlineClasses =
-    "border border-line text-ink bg-transparent hover:border-accent hover:text-accent";
+    "border-ink text-ink bg-bg hover:border-accent hover:text-accent";
   const downloadCV = () => {
     const link = document.createElement("a");
     link.href = "/file/cv_contoh.pdf"; // Ganti dengan path file CV

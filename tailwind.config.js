@@ -17,9 +17,9 @@ export default {
         },
         extend: {
             fontFamily: {
-                display: ["Fraunces", "serif"],
-                sans: ["Manrope", "sans-serif"],
-                body: ["Manrope", "sans-serif"],
+                display: ["Silkscreen", "cursive", "sans-serif"],
+                sans: ["Space Grotesk", "sans-serif"],
+                body: ["Space Grotesk", "sans-serif"],
             },
             colors: {
                 bg: "hsl(var(--bg) / <alpha-value>)",
