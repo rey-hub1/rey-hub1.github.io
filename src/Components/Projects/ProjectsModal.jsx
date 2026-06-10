@@ -1,0 +1,45 @@
+import { motion, AnimatePresence } from "framer-motion";
+import { FiX } from "react-icons/fi";
+import ProjectCard from "./ProjectCard";
+
+export default function ProjectsModal({ open, projects, onClose, onSelectProject }) {
+  return (
+    <AnimatePresence>
+      {open && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/40 backdrop-blur-sm">
+          <div className="absolute inset-0" onClick={onClose} />
+
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.9, opacity: 0 }}
+            className="relative w-full max-w-6xl z-10 max-h-[90vh] overflow-y-auto no-scrollbar py-8 px-4 bg-bg border border-line rounded-3xl transition-colors duration-300"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="text-center mb-6 md:mb-10 relative">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight leading-tight">
+                All <span className="text-accent">Projects</span>
+              </h2>
+              <button
+                onClick={onClose}
+                className="absolute -top-2 right-0 md:-right-2 p-2 text-muted hover:text-accent transition-colors duration-300"
+              >
+                <FiX size={28} />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+              {projects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  onClick={() => onSelectProject(project)}
+                />
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}

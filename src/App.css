@@ -1,83 +1,23 @@
 html {
     @apply text-[13px] md:text-[14px] lg:text-[16px] xl:text-[18px] 2xl:text-[20px] 3xl:text-[24px] 4xl:text-[27px];
-    /* @apply text-[16px] ; */
-  }
+}
 
 #root {
   overflow-x: hidden;
 }
 
-*{
+* {
   box-sizing: border-box;
-}
-div{
-    /* outline: 1px solid red;  */
 }
 
 body {
-  margin:0;
+  margin: 0;
   padding: 0;
-  background-color: #0b1919;
   min-height: 100vh;
   overflow-x: hidden;
-  /* max-width: 100vw; */
-  overflow-y: scroll; /* Memungkinkan scroll vertikal */
-  scrollbar-width: none; /* Menghilangkan scrollbar di Firefox */
+  overflow-y: scroll;
+  scrollbar-width: none;
 }
 body::-webkit-scrollbar {
-  display: none; /* Menghilangkan scrollbar di Webkit (Chrome/Safari) */
+  display: none;
 }
-
-/* Mengatur container untuk melakukan scroll snapping */
-.scroll-container {
-  overflow-y: scroll;
-  height: 100vh; /* Pastikan tinggi container sesuai dengan tinggi layar */
-  scroll-snap-type: y mandatory; /* Menentukan jenis scroll snapping pada sumbu Y */
-  scrollbar-width: none; /* Menghilangkan scrollbar di Firefox */
-}
-.scroll-container::-webkit-scrollbar {
-  display: none; /* Menghilangkan scrollbar di Webkit (Chrome/Safari) */
-}
-
-/* Menambahkan snapping ke setiap section */
-.Sroll-section {
-  min-height: 100vh;
-  scroll-snap-align: center; /* Membuat setiap section menempel di bagian atas viewport */
-  padding-bottom: 6rem;
-  scroll-snap-stop: always;
-}
-
-.slide-in {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background-color: #264948;
-  transform-origin: top;
-  transform: scaleY(0);
-  z-index: 100;
-}
-.slide-out {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background-color: #ff0000;
-  transform-origin: bottom;
-  transform: scaleY(0);
-  z-index: 100;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Poppins", sans-serif;
-  font-weight: 600;
-}
-
-p{font-family: "Roboto", sans-serif}

@@ -2,10 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg: 0 0% 100%;
+  --surface: 60 9% 97%;
+  --ink: 0 0% 7%;
+  --muted: 0 0% 42%;
+  --line: 0 0% 89%;
+  --accent: 152 58% 28%;
+  --accent-soft: 152 45% 94%;
+}
+
+.dark {
+  --bg: 0 0% 5%;
+  --surface: 0 0% 9%;
+  --ink: 0 0% 96%;
+  --muted: 0 0% 62%;
+  --line: 0 0% 18%;
+  --accent: 152 55% 52%;
+  --accent-soft: 152 35% 14%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  @apply font-sans;
-  background-color: #0b1919;
+  @apply font-sans bg-bg text-ink transition-colors duration-300;
   min-height: 100vh;
   min-width: 100vw;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-display;
+}

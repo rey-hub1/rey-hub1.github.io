@@ -1,31 +1,26 @@
 import Navbar from "./Components/Navbar/Navbar";
 import "./App.css";
-import { AnimatePresence } from "framer-motion";
 import { motion } from "framer-motion";
-import AnimatedRoute from "./Components/AnimatedRoute";
+import AppRoutes from "./Components/AppRoutes";
 import { useLocation } from "react-router-dom";
 import Footer from "./Components/Navbar/Footer";
-import EventPopup from "./Components/EventPopup";
 
 export default function App() {
   const location = useLocation();
+  const isAdmin = location.pathname.startsWith("/admin");
 
   return (
-    <div className="font-sans text-Az-50 overflow-x-hidden">
-      {location.pathname === "/" && <EventPopup />}
+    <div className="font-sans bg-bg text-ink overflow-x-hidden">
+
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.5, ease: "easeInOut" }}
       >
-        <Navbar />
-        <AnimatePresence mode="wait">
-          <AnimatedRoute />
-        </AnimatePresence>
-        {location.pathname !== "/contact" && <Footer />}
+        {!isAdmin && <Navbar />}
+        <AppRoutes />
+        {!isAdmin && <Footer />}
       </motion.div>
     </div>
   );
 }
-
-

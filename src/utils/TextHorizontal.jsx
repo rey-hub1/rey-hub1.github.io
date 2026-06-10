@@ -1,18 +1,7 @@
 import { useScroll, useTransform, motion } from "framer-motion"
-import Lenis from "lenis"
-import { useEffect, useRef } from "react"
+import { useRef } from "react"
 
 export default function TextHorizontal({ children, className }) {
-
-    useEffect(() => {
-        const lenis = new Lenis()
-
-        function raf(time) {
-            lenis.raf(time)
-            requestAnimationFrame(raf)
-        }
-        requestAnimationFrame(raf)
-    }, [])
 
     const container = useRef(null)
     const { scrollYProgress } = useScroll({

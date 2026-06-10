@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Env
+.env
+.env.local
+
+# Supabase CLI
+supabase/.temp
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

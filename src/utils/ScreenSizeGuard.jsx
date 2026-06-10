@@ -18,10 +18,10 @@ const ScreenSizeGuard = ({ children }) => {
 
     if (isTooSmall) {
         return (
-            <div className="flex h-screen w-full justify-center items-center bg-Az-920 p-4">
+            <div className="flex h-screen w-full justify-center items-center bg-bg text-ink p-4">
                 <div>
-                    <h1 className="text-xl font-bold">Oops! Layar Terlalu Kecil</h1>
-                    <p className="mt-2 text-gray-300">
+                    <h1 className="text-xl font-display font-semibold">Oops! Layar Terlalu Kecil</h1>
+                    <p className="mt-2 text-muted">
                         Untuk pengalaman terbaik, silakan gunakan perangkat dengan lebar layar minimal 200px.
                     </p>
                 </div>

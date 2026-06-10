@@ -1,11 +1,11 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 export default function TextAnimateKata({
-  classname,
+  className,
   children = "Lorem ipsumdwawd dolor sit amet consectetur, adipisicing elit. Tempora, fuga ipsum et quod atque maxime quibusdam? Veritatis rerum maiores tenetur possimus quae odit itaque ipsam nemo neque. Soluta, nihil laudantium!",
 }) {
   return (
-    <div className={classname}>
+    <div className={className}>
       {/* <div className="h-screen"></div> */}
       <Paragraft value={children} />
       {/* <div className="h-screen"></div> */}
