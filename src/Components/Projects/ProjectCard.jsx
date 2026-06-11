@@ -1,16 +1,29 @@
 import { motion } from "framer-motion";
 
+const STATUS_LABELS = {
+  ongoing: "On Going",
+  private: "Private",
+};
+
 export default function ProjectCard({ project, onClick }) {
+  const statusLabel = STATUS_LABELS[project.status];
+  const cover = project.image_url || (Array.isArray(project.images) && project.images[0]);
+
   return (
     <motion.div
       whileHover={{ y: -4 }}
       onClick={onClick}
       className="cursor-target group relative flex flex-col bg-bg border border-line rounded-2xl overflow-hidden hover:border-accent transition-colors duration-300 cursor-pointer"
     >
+      {statusLabel && (
+        <span className="absolute top-3 right-3 z-10 text-[10px] uppercase tracking-widest font-display font-medium text-accent bg-bg/90 border border-accent rounded-full px-2.5 py-1">
+          {statusLabel}
+        </span>
+      )}
       <div className="relative w-full aspect-video overflow-hidden shrink-0 bg-surface">
-        {project.image_url ? (
+        {cover ? (
           <img
-            src={project.image_url}
+            src={cover}
             alt={project.title}
             className="cursor-target w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             loading="lazy"

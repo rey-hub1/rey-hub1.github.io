@@ -1,7 +1,7 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { BsInstagram } from "react-icons/bs";
-import { FaDev, FaLinkedin, FaStackOverflow } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdOutlineMail, MdArrowOutward } from "react-icons/md";
 import { ToastContainer, toast, Slide } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -14,24 +14,19 @@ const socialLinks = [
         icon: FaLinkedin,
     },
     {
+        label: "GitHub",
+        href: "https://github.com/reyyn23",
+        icon: FaGithub,
+    },
+    {
         label: "Instagram",
         href: "https://www.instagram.com/reyyn23/",
         icon: BsInstagram,
     },
-    {
-        label: "Stack Overflow",
-        href: "https://www.instagram.com/reyyn23/",
-        icon: FaStackOverflow,
-    },
-    {
-        label: "Dev.to",
-        href: "https://www.instagram.com/reyyn23/",
-        icon: FaDev,
-    },
 ];
 
 const inputClasses =
-    "w-full bg-transparent border border-line rounded-lg px-4 py-3 text-ink placeholder:text-muted focus:border-accent focus:outline-none transition-colors";
+    "cursor-target w-full bg-transparent border border-line rounded-lg px-4 py-3 text-ink placeholder:text-muted focus:border-accent focus:outline-none transition-colors";
 
 export default function ContactSection() {
     const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });

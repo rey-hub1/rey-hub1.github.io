@@ -1,13 +1,10 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
-import { FiPenTool } from "react-icons/fi";
-import { IoCodeSlash } from "react-icons/io5";
 import {
-  FaDev,
   FaGithub,
   FaInstagram,
+  FaLinkedin,
   FaPython,
-  FaStackOverflow,
 } from "react-icons/fa";
 import { MdOutlineWeb } from "react-icons/md";
 import { SiAffinitydesigner } from "react-icons/si";
@@ -15,6 +12,9 @@ import TextAnimateKata from "../../utils/TextAnimateKata";
 import Lengket from "../../utils/Lengket";
 import { Button } from "../Button/Button";
 import GlareHover from "../GlareHover";
+import FlowingMenu from "../FlowingMenu";
+import ExperienceModal from "../Projects/ExperienceModal";
+import { supabase } from "../../lib/supabaseClient";
 
 const fadeInAnim = {
   initial: { opacity: 0, y: 10 },
@@ -25,15 +25,14 @@ const fadeInLeftAnim = {
   animate: { opacity: 1, x: 0 },
 };
 
-const Card = ({ icon, title, description }) => {
+const StatBlock = ({ value, label }) => {
   return (
-    <div className="border border-line bg-surface text-ink p-6 flex flex-col items-center text-center w-[150px] sm:w-[190px] md:w-[280px] transition-colors duration-300">
-      <div className="flex items-center justify-center rounded-full p-6 border border-line text-accent mb-4 transition-colors duration-300">
-        {icon}
-      </div>
-      <h2 className="text-base font-semibold mb-2 font-display">{title}</h2>
-      <p className="text-muted text-xs transition-colors duration-300">
-        {description}
+    <div className="border-l-2 border-accent pl-4 md:pl-6 w-[150px] sm:w-[190px] md:w-[200px]">
+      <p className="font-display text-3xl md:text-4xl text-ink transition-colors duration-300">
+        {value}
+      </p>
+      <p className="text-muted text-xs md:text-sm uppercase tracking-widest mt-1 transition-colors duration-300">
+        {label}
       </p>
     </div>
   );
@@ -74,6 +73,29 @@ const AboutSection = () => {
   const { scrollYProgress: scrollYProgress1 } = useScroll();
   const bgY1 = useTransform(scrollYProgress1, [0, 1], ["0", "-20%"]);
 
+  const [experiences, setExperiences] = useState([]);
+  const [selectedExperience, setSelectedExperience] = useState(null);
+
+  useEffect(() => {
+    const fetchExperiences = async () => {
+      const { data, error } = await supabase
+        .from("experiences")
+        .select("*")
+        .order("order_index", { ascending: true });
+
+      if (!error && data) setExperiences(data);
+    };
+
+    fetchExperiences();
+  }, []);
+
+  const experienceItems = experiences.map((exp) => ({
+    link: exp.has_modal ? "#" : exp.link || "#",
+    text: `${exp.year}${exp.end_year ? ` - ${exp.end_year}` : ""} — ${exp.title}`,
+    description: exp.description,
+    onClick: exp.has_modal ? () => setSelectedExperience(exp) : undefined,
+  }));
+
   return (
     <section id="about" className="bg-bg text-ink transition-colors duration-300">
       {/* Why Should Me */}
@@ -83,7 +105,7 @@ const AboutSection = () => {
         className="max-w-6xl mx-auto px-6 md:px-12 py-24 md:py-32 lg:py-40 flex flex-col lg:flex-row items-center justify-between gap-16 lg:gap-12"
       >
         {/* KIRI / atas */}
-        <div className="hidden md:flex flex-row lg:flex-col gap-4 md:gap-8 xl:gap-10 shrink-0">
+        <div className="hidden md:flex flex-row lg:flex-col gap-6 md:gap-10 xl:gap-12 shrink-0">
           <motion.div
             variants={fadeInLeftAnim}
             initial="initial"
@@ -91,24 +113,25 @@ const AboutSection = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             viewport={{ amount: 0.7, once: true }}
           >
-            <Card
-              icon={<FiPenTool className="w-7 h-7" />}
-              title="Design"
-              description="I craft intuitive and visually appealing designs that focus on user experience."
-            />
+            <StatBlock value="2+" label="Years Building" />
           </motion.div>
           <motion.div
             variants={fadeInLeftAnim}
             initial="initial"
             whileInView="animate"
-            transition={{ duration: 0.5, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
             viewport={{ amount: 0.7, once: true }}
           >
-            <Card
-              icon={<IoCodeSlash className="w-7 h-7" />}
-              title="Website Developer"
-              description="I build responsive and user-friendly websites, with clean code with great design."
-            />
+            <StatBlock value="100%" label="Self-Driven" />
+          </motion.div>
+          <motion.div
+            variants={fadeInLeftAnim}
+            initial="initial"
+            whileInView="animate"
+            transition={{ duration: 0.5, delay: 0.4 }}
+            viewport={{ amount: 0.7, once: true }}
+          >
+            <StatBlock value="No.1" label="Reason: It's Me" />
           </motion.div>
         </div>
 
@@ -135,12 +158,10 @@ const AboutSection = () => {
             Why should <span className="italic text-accent">me?</span>
           </motion.h2>
           <TextAnimateKata className="text-muted text-base md:text-lg max-w-xl leading-relaxed transition-colors duration-300">
-            I&apos;m not just a developer—I&apos;m a creative problem solver who
-            loves exploring AI, web development, and business. I combine technical
-            skills with a strategic mindset, always looking for ways to create
-            impactful and innovative solutions. Beyond coding, I enjoy making
-            engaging content and continuously learning to stay ahead in the
-            ever-evolving tech world. Let&apos;s build something great together!
+            Simple. I don&apos;t just write code—I build things that work,
+            look good, and ship on time. Design, dev, AI, strategy: I bring
+            all of it to the table. While others are still thinking, I&apos;m
+            already building. That&apos;s why.
           </TextAnimateKata>
 
           <div className="mt-10 w-fit">
@@ -184,21 +205,23 @@ const AboutSection = () => {
           </motion.div>
 
           {/* Mobile layout */}
-          <div className="md:hidden flex flex-col w-full">
-            <div className="flex justify-between gap-6 items-center mb-6">
-              <div className="w-[55%] sm:w-[45%]">
-                <GlareHover width="100%" height="auto" background="transparent" borderRadius="0">
-                  <Img3
-                    imgSrc="/images/aboutme.jpg"
-                    className="w-full h-auto object-contain border-none"
-                    alt="Reyno Nawfal"
-                  />
-                </GlareHover>
-              </div>
-              <h3 className="font-display text-2xl tracking-tight transition-colors duration-300">
-                Reyno Nawfal Ghaisan
-              </h3>
-            </div>
+          <div className="md:hidden flex flex-col w-full gap-6">
+            <motion.div
+              className="w-full"
+              initial={{ scale: 1, opacity: 0 }}
+              transition={{ type: "spring" }}
+              viewport={{ once: false, amount: 0.4 }}
+              exit={{ x: "-10vw", opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+            >
+              <GlareHover width="100%" height="auto" background="transparent" borderRadius="0">
+                <Img3
+                  imgSrc="/images/about1.jpg"
+                  className="w-full h-auto object-contain border-none"
+                  alt="Reyno Nawfal"
+                />
+              </GlareHover>
+            </motion.div>
 
             <motion.div
               className="flex flex-col w-full"
@@ -208,29 +231,28 @@ const AboutSection = () => {
               exit={{ x: "-10vw", opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
             >
+              <h3 className="font-display text-2xl tracking-tight mb-2 transition-colors duration-300">
+                Reyno Nawfal Ghaisan
+              </h3>
               <p className="text-muted leading-relaxed transition-colors duration-300">
-                Hi, I&apos;m Reyno Nawfal Ghaisan, a tech enthusiast and
-                aspiring Web Developer from SMK 2 Purwakarta, Indonesia.
-                I&apos;m passionate about IT, design, and AI, and believe
-                lifelong learning is key in today&apos;s fast-paced digital
-                world.
+                Hi, I&apos;m Reyno Nawfal Ghaisan — a fresh graduate from SMK 2
+                Purwakarta, Indonesia, majoring in Software Engineering. Right
+                now I&apos;m all in on AI: building with Python, LLMs, and
+                modern web stacks like React, Laravel, and Supabase. I learn
+                fast, and once something grabs my attention, I go all-in.
               </p>
-              <div className="grid grid-cols-2 gap-3 mt-4">
+              <div className="grid grid-cols-3 gap-3 mt-4">
                 <ButtonSosmed
                   child={<><FaInstagram className="text-xl" /> Instagram</>}
                   url="https://www.instagram.com/reyyn23/"
                 />
                 <ButtonSosmed
                   child={<><FaGithub className="text-xl" /> GitHub</>}
-                  url="https://www.instagram.com/reyyn23/"
+                  url="https://github.com/reyyn23"
                 />
                 <ButtonSosmed
-                  child={<><FaStackOverflow className="text-xl" /> Overflow</>}
-                  url="https://www.instagram.com/reyyn23/"
-                />
-                <ButtonSosmed
-                  child={<><FaDev className="text-xl" /> Dev</>}
-                  url="https://www.instagram.com/reyyn23/"
+                  child={<><FaLinkedin className="text-xl" /> LinkedIn</>}
+                  url="https://www.linkedin.com/in/reyno-nawfal-ghaisan-7a9b68341/"
                 />
               </div>
             </motion.div>
@@ -249,31 +271,27 @@ const AboutSection = () => {
               Reyno Nawfal Ghaisan
             </h3>
             <p className="text-muted leading-relaxed transition-colors duration-300">
-              Hi, i&apos;m Reyno Nawfal Ghaisan, a tech enthusiast and aspiring
-              Web Developer. I am currently studying at Smk 2 Purwakarta, West
-              Java, Indonesia, majoring in software engineering. My passion and
-              curiosity in the IT field are very big. Outside of the coding
-              world, I find myself deeply immersed in the design field, and the
-              fascinating world of AI. I believe that in today&apos;s fast-paced
-              digital landscape, being a lifelong learner is not only an option,
-              but a necessity. Let&apos;s continue to grow in this very fast era
+              Hi, i&apos;m Reyno Nawfal Ghaisan, a fresh graduate from SMK 2
+              Purwakarta, West Java, Indonesia, majoring in Software
+              Engineering. These days my main focus is AI — I build with
+              Python, work with LLMs, and ship full-stack apps using React,
+              Laravel, and Supabase. I&apos;m a fast learner who gets
+              obsessive once I lock onto a problem, ambitious about turning
+              ideas into real things, and I&apos;d rather build something
+              than just talk about it. Let&apos;s build something.
             </p>
-            <div className="grid grid-cols-2 gap-3 mt-6 max-w-sm">
+            <div className="grid grid-cols-3 gap-3 mt-6">
               <ButtonSosmed
                 child={<><FaInstagram className="text-xl" /> Instagram</>}
                 url="https://www.instagram.com/reyyn23/"
               />
               <ButtonSosmed
                 child={<><FaGithub className="text-xl" /> GitHub</>}
-                url="https://www.instagram.com/reyyn23/"
+                url="https://github.com/reyyn23"
               />
               <ButtonSosmed
-                child={<><FaStackOverflow className="text-xl" /> Overflow</>}
-                url="https://www.instagram.com/reyyn23/"
-              />
-              <ButtonSosmed
-                child={<><FaDev className="text-xl" /> Dev</>}
-                url="https://www.instagram.com/reyyn23/"
+                child={<><FaLinkedin className="text-xl" /> LinkedIn</>}
+                url="https://www.linkedin.com/in/reyno-nawfal-ghaisan-7a9b68341/"
               />
             </div>
           </motion.div>
@@ -294,47 +312,30 @@ const AboutSection = () => {
           Experience<span className="italic text-accent">.</span>
         </motion.h2>
 
-        <motion.ul
-          className="flex flex-col"
+        <motion.div
+          className="border border-line"
+          style={{
+            height: `${Math.max(experienceItems.length, 1) * 100}px`,
+          }}
           initial={{ y: -50, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           exit={{ y: -50, opacity: 0 }}
           viewport={{ once: false, amount: 0.4 }}
           transition={{ duration: 0.6, ease: "easeInOut" }}
         >
-          <li className="cursor-target grid grid-cols-1 md:grid-cols-[120px_1fr] gap-2 md:gap-8 py-8 border-t border-line transition-colors duration-300 hover:bg-surface/30">
-            <time className="font-display italic text-accent text-lg transition-colors duration-300">
-              2023
-            </time>
-            <div>
-              <h3 className="font-display text-xl tracking-tight mb-2 transition-colors duration-300">
-                Jasa Infrografis
-              </h3>
-              <p className="text-muted leading-relaxed transition-colors duration-300">
-                Menjualkan Jasa membuat infografis kepada siswa sekolahan
-              </p>
-            </div>
-          </li>
-          <li className="cursor-target grid grid-cols-1 md:grid-cols-[120px_1fr] gap-2 md:gap-8 py-8 border-t border-b border-line transition-colors duration-300 hover:bg-surface/30">
-            <time className="font-display italic text-accent text-lg transition-colors duration-300">
-              2024
-            </time>
-            <div>
-              <h3 className="font-display text-xl tracking-tight mb-2 transition-colors duration-300">
-                E-sports Coach dan Leader
-              </h3>
-              <p className="text-muted leading-relaxed transition-colors duration-300">
-                Memimpin dan melatih tim e-sports di tingkat sekolah, dengan
-                fokus pada game Mobile Legends. Mengorganisasi sesi pelatihan
-                mingguan, menyusun strategi untuk kompetisi, dan
-                mengembangkan potensi pemain untuk mencapai kemenangan dalam
-                turnamen lokal. Berhasil menciptakan kombinasi tim yang kuat
-                melalui evaluasi berbasis pertandingan internal.
-              </p>
-            </div>
-          </li>
-        </motion.ul>
+          <FlowingMenu
+            items={experienceItems}
+            speed={15}
+            textColor="hsl(var(--ink))"
+            bgColor="transparent"
+            marqueeBgColor="hsl(var(--accent))"
+            marqueeTextColor="hsl(var(--bg))"
+            borderColor="hsl(var(--line))"
+          />
+        </motion.div>
       </div>
+
+      <ExperienceModal experience={selectedExperience} onClose={() => setSelectedExperience(null)} />
     </section>
   );
 };

@@ -42,6 +42,31 @@ create policy "Authenticated write access" on projects for all
 - `ProjectsSection` fetches `select('*').order('order_index')`, shows first 6, "View All" opens `ProjectsModal`.
 - `AdminDashboard` does insert/update/delete directly via `supabase.from('projects')`; `tech_stack` is comma-separated in the form, stored as `text[]`.
 
+## Image storage (`project-images` bucket)
+- Migration `20260610000001_project_images_bucket.sql` creates a public `project-images` Storage bucket + RLS policies (public read, authenticated write/update/delete).
+- `ProjectForm.jsx` uploads the chosen file to `project-images/<uuid>.<ext>` via `supabase.storage`, then stores the resulting `getPublicUrl()` result in `image_url` (still a plain text column — only the URL is in Postgres, the file lives in Storage).
+- Old image files aren't deleted from Storage when a project's image is replaced or the project is removed (manual cleanup in Storage if needed).
+
 ## Gotchas
 - Without `.env` set, `supabaseClient.js` logs a warning and Supabase calls will fail (handled with error/loading states in `ProjectsSection`).
 - RLS write policy requires `auth.role() = 'authenticated'` — any logged-in user can write (single-owner site).
+
+## `experiences` table (same pattern, migration `20260610000002_create_experiences.sql`)
+- Columns: `id`, `year` (text), `title`, `description`, `link` (default `'#'`), `order_index`, `created_at`. Same RLS as `projects`.
+- `AboutSection.jsx` fetches `experiences` ordered by `order_index` and feeds them into `FlowingMenu` (`text: "${year} — ${title}"`, `description`). Container height = `items.length * 100px`.
+- Admin: `AdminDashboard` has a tab switcher (Projects / Experience / Settings); `ExperienceForm.jsx` + `ExperienceTable.jsx` mirror the project CRUD (no image upload).
+- Run `supabase db push` to apply the migration, then add rows via `/admin`.
+
+## Migration `20260611000002_experience_end_year.sql`
+- `experiences.end_year` (text, nullable) — optional, for ranges like school years (e.g. "2020 - 2023"). Displayed as `${year} - ${end_year}` when set, both in `AboutSection.jsx`'s FlowingMenu items and `ExperienceTable.jsx`. `ExperienceForm.jsx` has an optional second input.
+
+## Migration `20260611000001_project_images_array.sql`
+- `projects.images`: `text[]` (default `'{}'`), holds multiple image URLs from `project-images` bucket. `image_url` kept in sync as `images[0]` for back-compat.
+- `ProjectForm.jsx` supports multi-file upload, shows thumbnails of existing + new images with remove buttons. Each newly selected file goes through `ImageCropModal.jsx` (react-easy-crop, 16:9, draggable + zoom) before being added — `src/lib/cropImage.js` renders the crop to a canvas and returns a `File`.
+- `ProjectCard.jsx` shows `image_url || images[0]` as cover. `ProjectModal.jsx` shows a carousel (prev/next arrows + dots) over `images` (falls back to `[image_url]` if `images` empty).
+
+## Migration `20260611000000_site_settings_project_status_experience_modal.sql`
+- `site_settings` (single row, `id=1`): `cv_url`. Public read, authenticated write. Admin "Settings" tab (`SettingsForm.jsx`) uploads a PDF/doc to the `site-assets` bucket and stores the public URL here. `HeroSection.jsx` fetches `cv_url` and only shows the "Download CV" button if set.
+- `site-assets` Storage bucket: public read, authenticated write/update/delete (same pattern as `project-images`).
+- `projects.status`: `'normal' | 'private' | 'ongoing'` (check constraint, default `'normal'`). `ProjectForm` has a select; `ProjectCard`/`ProjectModal` show a badge for `ongoing`/`private`, and `ProjectModal` hides the "Visit Project" link when `status = 'private'`.
+- `experiences.has_modal` (bool) + `experiences.modal_description` (text): when `has_modal` is true, clicking the `FlowingMenu` item opens `ExperienceModal.jsx` (showing `year`, `title`, `modal_description`) instead of following `link`. `FlowingMenu` items now accept an optional `onClick`. `ExperienceForm` has a checkbox to toggle this + textarea for the modal body.

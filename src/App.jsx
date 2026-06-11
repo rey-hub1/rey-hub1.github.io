@@ -1,24 +1,31 @@
+import { useState, useEffect } from "react";
 import Navbar from "./Components/Navbar/Navbar";
 import "./App.css";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import AppRoutes from "./Components/AppRoutes";
 import { useLocation } from "react-router-dom";
 import Footer from "./Components/Navbar/Footer";
 import DotField from "./Components/DotField";
 import { useTheme } from "./context/ThemeContext";
-import GradualBlur from "./Components/GradualBlur";
 import TargetCursor from "./Components/TargetCursor";
+import SplashScreen from "./Components/SplashScreen";
 
 export default function App() {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith("/admin");
-  const isHome = location.pathname === "/";
   const { theme } = useTheme();
-  
+  const [loading, setLoading] = useState(true);
+
   const isDark = theme === "dark";
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 1800);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <div className="font-sans bg-bg text-ink overflow-x-hidden relative min-h-screen">
+      <AnimatePresence>{loading && <SplashScreen />}</AnimatePresence>
       <TargetCursor />
       <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 0 }}>
         <DotField
@@ -46,16 +53,6 @@ export default function App() {
         <AppRoutes />
         {!isAdmin && <Footer />}
       </motion.div>
-      {isHome && (
-        <GradualBlur 
-          preset="page-footer" 
-          divCount={20} 
-          curve="ease-in" 
-          strength={5} 
-          height="6rem" 
-          exponential={true}
-        />
-      )}
     </div>
   );
 }

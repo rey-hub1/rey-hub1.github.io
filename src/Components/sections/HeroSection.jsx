@@ -1,7 +1,25 @@
+import { useEffect, useState } from "react";
 import { Button } from "../Button/Button";
 import ShuffleText from "../ShuffleText";
+import { supabase } from "../../lib/supabaseClient";
 
 const HeroSection = () => {
+  const [cvUrl, setCvUrl] = useState("");
+
+  useEffect(() => {
+    const fetchCv = async () => {
+      const { data, error } = await supabase
+        .from("site_settings")
+        .select("cv_url")
+        .eq("id", 1)
+        .single();
+
+      if (!error && data?.cv_url) setCvUrl(data.cv_url);
+    };
+
+    fetchCv();
+  }, []);
+
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -22,16 +40,19 @@ const HeroSection = () => {
       </h1>
 
       <p className="text-muted text-base md:text-lg max-w-xl mt-8 leading-relaxed transition-colors duration-300">
-        A Software Engineering student passionate about tech, AI, and
-        business. I love building websites, exploring AI, and creating
-        random YouTube content. Always learning, always innovating.
+        A fresh Software Engineering graduate from SMK 2 Purwakarta, all in
+        on AI. I love building websites, exploring AI and LLMs, and making
+        content — from AI content generators to YouTube Shorts. Always
+        learning, always shipping.
       </p>
 
       <div className="flex flex-wrap gap-4 mt-12">
         <Button onClick={scrollToContact}>Contact Me</Button>
-        <Button variant="outline" cv="true">
-          Download CV
-        </Button>
+        {cvUrl && (
+          <Button variant="outline" cv={cvUrl}>
+            Download CV
+          </Button>
+        )}
       </div>
     </section>
   );

@@ -6,10 +6,13 @@ export const Button = ({ children, variant, className, cv = null, onClick = null
   const outlineClasses =
     "border-ink text-ink bg-bg hover:border-accent hover:text-accent";
   const downloadCV = () => {
+    if (!cv) return;
     const link = document.createElement("a");
-    link.href = "/file/cv_contoh.pdf"; // Ganti dengan path file CV
-    link.download = "cv_contoh.pdf"; // Nama file yang akan diunduh
-    link.click(); // Memulai download
+    link.href = cv;
+    link.download = "";
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.click();
   };
 
   return (
@@ -19,7 +22,7 @@ export const Button = ({ children, variant, className, cv = null, onClick = null
       className={` ${baseClasses} ${
         variant === "outline" ? outlineClasses : solidClasses
       } ${className} disabled:opacity-60 disabled:cursor-not-allowed`}
-      onClick={cv === "true" ? downloadCV : onClick}
+      onClick={cv ? downloadCV : onClick}
     >
       {children}
     </button>

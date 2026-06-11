@@ -1,7 +1,31 @@
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiX, FiArrowRight } from "react-icons/fi";
+import { FiX, FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { Button } from "../Button/Button";
+
+const STATUS_LABELS = {
+  ongoing: "On Going",
+  private: "Private",
+};
 
 export default function ProjectModal({ project, onClose }) {
+  const images = project
+    ? Array.isArray(project.images) && project.images.length
+      ? project.images
+      : project.image_url
+      ? [project.image_url]
+      : []
+    : [];
+
+  const [imageIndex, setImageIndex] = useState(0);
+
+  useEffect(() => {
+    setImageIndex(0);
+  }, [project]);
+
+  const prevImage = () => setImageIndex((i) => (i - 1 + images.length) % images.length);
+  const nextImage = () => setImageIndex((i) => (i + 1) % images.length);
+
   return (
     <AnimatePresence>
       {project && (
@@ -12,7 +36,7 @@ export default function ProjectModal({ project, onClose }) {
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
-            className="relative w-full max-w-2xl z-10 max-h-[90vh] overflow-y-auto no-scrollbar bg-bg border border-line rounded-3xl transition-colors duration-300"
+            className="relative w-full max-w-3xl lg:max-w-5xl z-10 max-h-[90vh] overflow-y-auto no-scrollbar bg-bg border-2 border-line transition-colors duration-300"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -22,50 +46,87 @@ export default function ProjectModal({ project, onClose }) {
               <FiX size={22} />
             </button>
 
-            {project.image_url && (
-              <div className="w-full aspect-video overflow-hidden bg-surface">
-                <img
-                  src={project.image_url}
-                  alt={project.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-
-            <div className="p-6 md:p-8">
-              <h3 className="font-display text-2xl md:text-3xl font-semibold text-ink mb-3">
-                {project.title}
-              </h3>
-
-              {project.description && (
-                <p className="text-muted text-sm md:text-base leading-relaxed mb-4 whitespace-pre-line">
-                  {project.description}
-                </p>
-              )}
-
-              {Array.isArray(project.tech_stack) && project.tech_stack.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tech_stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-xs uppercase tracking-wider font-medium text-accent bg-accent-soft rounded-full px-3 py-1"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+            <div className="flex flex-col lg:flex-row">
+              {images.length > 0 && (
+                <div className="relative w-full lg:w-1/2 aspect-video lg:aspect-auto overflow-hidden bg-surface shrink-0 group">
+                  <img
+                    src={images[imageIndex]}
+                    alt={project.title}
+                    className="w-full h-full object-cover"
+                  />
+                  {images.length > 1 && (
+                    <>
+                      <button
+                        onClick={prevImage}
+                        aria-label="Gambar sebelumnya"
+                        className="cursor-target absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-bg/80 text-ink hover:text-accent border-2 border-line rounded-none shadow-[2px_2px_0_0_currentColor] hover:translate-y-[calc(-50%+2px)] hover:translate-x-[2px] hover:shadow-none transition-all duration-100"
+                      >
+                        <FiChevronLeft size={18} />
+                      </button>
+                      <button
+                        onClick={nextImage}
+                        aria-label="Gambar selanjutnya"
+                        className="cursor-target absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-bg/80 text-ink hover:text-accent border-2 border-line rounded-none shadow-[2px_2px_0_0_currentColor] hover:translate-y-[calc(-50%+2px)] hover:translate-x-[-2px] hover:shadow-none transition-all duration-100"
+                      >
+                        <FiChevronRight size={18} />
+                      </button>
+                      <div className="absolute bottom-2 inset-x-0 flex justify-center gap-1.5">
+                        {images.map((_, idx) => (
+                          <span
+                            key={idx}
+                            className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                              idx === imageIndex ? "bg-accent" : "bg-bg/70 border border-line"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
 
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="cursor-target inline-flex items-center gap-2 text-accent font-display uppercase tracking-wider text-sm hover:underline transition-colors duration-300"
-                >
-                  Visit Project <FiArrowRight />
-                </a>
-              )}
+              <div className="p-6 md:p-10 lg:flex-1 lg:flex lg:flex-col lg:justify-center">
+                {STATUS_LABELS[project.status] && (
+                  <span className="inline-block w-fit mb-3 text-[10px] uppercase tracking-widest font-display font-medium text-accent border border-accent rounded-full px-2.5 py-1">
+                    {STATUS_LABELS[project.status]}
+                  </span>
+                )}
+                <h3 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-4">
+                  {project.title}
+                </h3>
+
+                {project.description && (
+                  <p className="text-muted text-sm md:text-base leading-relaxed mb-6 whitespace-pre-line">
+                    {project.description}
+                  </p>
+                )}
+
+                {Array.isArray(project.tech_stack) && project.tech_stack.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {project.tech_stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-xs uppercase tracking-wider font-medium text-accent bg-accent-soft rounded-full px-3 py-1"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {project.link && project.status !== "private" && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-fit"
+                  >
+                    <Button variant="outline">
+                      Visit Project <FiArrowRight />
+                    </Button>
+                  </a>
+                )}
+              </div>
             </div>
           </motion.div>
         </div>
