@@ -37,9 +37,9 @@ export default function ExperienceForm({ initialValues, onSubmit, onCancel }) {
     setForm((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onSubmit({
+    const success = await onSubmit({
       year: form.year,
       end_year: form.end_year || null,
       title: form.title,
@@ -49,6 +49,10 @@ export default function ExperienceForm({ initialValues, onSubmit, onCancel }) {
       has_modal: form.has_modal,
       modal_description: form.modal_description,
     });
+
+    if (success && !initialValues) {
+      setForm(emptyForm);
+    }
   };
 
   const inputClasses =

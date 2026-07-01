@@ -103,7 +103,7 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel }) {
       setUploading(false);
     }
 
-    onSubmit({
+    const success = await onSubmit({
       title: form.title,
       description: form.description,
       link: form.link,
@@ -116,6 +116,12 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel }) {
       order_index: Number(form.order_index) || 0,
       status: form.status,
     });
+
+    if (success && !initialValues) {
+      setForm(emptyForm);
+      setExistingImages([]);
+      setNewFiles([]);
+    }
   };
 
   const inputClasses =

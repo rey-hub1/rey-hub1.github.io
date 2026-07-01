@@ -82,12 +82,13 @@ export default function AdminDashboard() {
 
     if (error) {
       toast.error(error.message, { position: "bottom-center", theme: "dark", transition: Slide });
-      return;
+      return false;
     }
 
     toast.success(editingProject ? "Project updated" : "Project added", { position: "bottom-center", theme: "dark", transition: Slide });
     setEditingProject(null);
     fetchProjects();
+    return true;
   };
 
   const handleProjectDelete = async (project) => {
@@ -113,12 +114,13 @@ export default function AdminDashboard() {
 
     if (error) {
       toast.error(error.message, { position: "bottom-center", theme: "dark", transition: Slide });
-      return;
+      return false;
     }
 
     toast.success(editingExperience ? "Experience updated" : "Experience added", { position: "bottom-center", theme: "dark", transition: Slide });
     setEditingExperience(null);
     fetchExperiences();
+    return true;
   };
 
   const handleExperienceDelete = async (exp) => {
