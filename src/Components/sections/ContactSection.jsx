@@ -26,12 +26,11 @@ const socialLinks = [
 ];
 
 const inputClasses =
-    "cursor-target w-full bg-transparent border border-line rounded-lg px-4 py-3 text-ink placeholder:text-muted focus:border-accent focus:outline-none transition-colors";
+    "cursor-target w-full bg-transparent border-2 border-line rounded-none px-4 py-3 text-ink placeholder:text-muted focus:border-accent focus:outline-none transition-colors";
 
 export default function ContactSection() {
     const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
     const [loading, setLoading] = useState(false);
-    const [success, setSuccess] = useState(null);
 
     const notifySuccess = () => toast.success("Successfully Sent", { position: "bottom-center", theme: "dark", transition: Slide });
     const notifyError = () => toast.error("Error While Sending", { position: "bottom-center", theme: "dark", transition: Slide });
@@ -47,22 +46,21 @@ export default function ContactSection() {
 
         emailjs
             .send(
-                "service_gis18kf", // Ganti dengan Service ID dari EmailJS
-                "template_yxj446i", // Ganti dengan Template ID dari EmailJS
+                import.meta.env.VITE_EMAILJS_SERVICE_ID,
+                import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
                 {
                     from_name: form.name,
                     from_email: form.email,
                     subject: form.subject,
                     message: form.message,
                 },
-                "EWtshrg2jjMWtIw_t" // Ganti dengan Public Key dari EmailJS
+                import.meta.env.VITE_EMAILJS_PUBLIC_KEY
             )
             .then(() => {
                 notifySuccess();
                 setForm({ name: "", email: "", subject: "", message: "" });
             })
             .catch(() => {
-                setSuccess("Gagal mengirim pesan. Coba lagi nanti.");
                 notifyError();
             })
             .finally(() => {
@@ -80,13 +78,13 @@ export default function ContactSection() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
                     {/* Left: Heading + Info */}
                     <div className="flex flex-col">
-                        <p className="text-sm uppercase tracking-[0.2em] text-muted mb-4">
+                        <p className="font-display italic text-accent text-lg md:text-xl mb-4 transition-colors duration-300">
                             Get in Touch
                         </p>
-                        <h2 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.1] mb-6">
+                        <h2 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.1] tracking-tight mb-6">
                             Let&apos;s build
                             <br />
-                            something <span className="text-accent">together.</span>
+                            something <span className="italic text-accent">together.</span>
                         </h2>
                         <p className="text-muted text-base md:text-lg max-w-md mb-10">
                             Interested in collaborating or exploring new opportunities?
@@ -172,7 +170,6 @@ export default function ContactSection() {
                             {loading ? "Sending..." : "Send Message"}
                             {!loading && <MdArrowOutward className="text-lg" />}
                         </Button>
-                        {success && <p className="text-sm text-muted">{success}</p>}
                     </form>
                 </div>
             </div>

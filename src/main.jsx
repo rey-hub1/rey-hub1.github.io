@@ -10,7 +10,7 @@ createRoot(document.getElementById("root")).render(
     <StrictMode>
         <ThemeProvider>
             <ScreenSizeGuard>
-                <Router basename="/">
+                <Router basename="/Portofolio/">
                     <Routes>
                         <Route path="/*" element={<App />} />
                     </Routes>

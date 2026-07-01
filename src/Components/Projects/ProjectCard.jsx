@@ -13,10 +13,19 @@ export default function ProjectCard({ project, onClick }) {
     <motion.div
       whileHover={{ y: -4 }}
       onClick={onClick}
-      className="cursor-target group relative flex flex-col bg-bg border border-line rounded-2xl overflow-hidden hover:border-accent transition-colors duration-300 cursor-pointer"
+      role="button"
+      tabIndex={0}
+      aria-label={project.title}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick?.(e);
+        }
+      }}
+      className="cursor-target group relative flex flex-col bg-bg border border-line rounded-none overflow-hidden hover:border-accent focus-visible:border-accent focus-visible:outline-none transition-colors duration-300 cursor-pointer"
     >
       {statusLabel && (
-        <span className="absolute top-3 right-3 z-10 text-[10px] uppercase tracking-widest font-display font-medium text-accent bg-bg/90 border border-accent rounded-full px-2.5 py-1">
+        <span className="absolute top-3 right-3 z-10 text-[10px] uppercase tracking-widest font-display text-accent bg-bg/90 border border-accent rounded-none px-2.5 py-1">
           {statusLabel}
         </span>
       )}
@@ -34,7 +43,7 @@ export default function ProjectCard({ project, onClick }) {
       </div>
 
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-display text-lg font-semibold text-ink mb-2 transition-colors duration-300 group-hover:text-accent">
+        <h3 className="font-display text-lg text-ink mb-2 transition-colors duration-300 group-hover:text-accent">
           {project.title}
         </h3>
         {project.description && (
@@ -47,7 +56,7 @@ export default function ProjectCard({ project, onClick }) {
             {project.tech_stack.map((tech) => (
               <span
                 key={tech}
-                className="text-[10px] uppercase tracking-wider font-medium text-accent bg-accent-soft rounded-full px-2.5 py-1"
+                className="text-[10px] uppercase tracking-wider font-medium text-accent bg-accent-soft rounded-none px-2.5 py-1"
               >
                 {tech}
               </span>

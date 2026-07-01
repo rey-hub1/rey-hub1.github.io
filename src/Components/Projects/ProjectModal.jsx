@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiX, FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { Button } from "../Button/Button";
+import { useModalA11y } from "../../utils/useModalA11y";
 
 const STATUS_LABELS = {
   ongoing: "On Going",
@@ -18,10 +19,13 @@ export default function ProjectModal({ project, onClose }) {
     : [];
 
   const [imageIndex, setImageIndex] = useState(0);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
     setImageIndex(0);
   }, [project]);
+
+  useModalA11y(!!project, onClose, dialogRef);
 
   const prevImage = () => setImageIndex((i) => (i - 1 + images.length) % images.length);
   const nextImage = () => setImageIndex((i) => (i + 1) % images.length);
@@ -30,9 +34,13 @@ export default function ProjectModal({ project, onClose }) {
     <AnimatePresence>
       {project && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6 bg-black/40 backdrop-blur-sm">
-          <div className="absolute inset-0" onClick={onClose} />
+          <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
 
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
@@ -40,7 +48,9 @@ export default function ProjectModal({ project, onClose }) {
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
               onClick={onClose}
+              aria-label="Close"
               className="cursor-target absolute top-4 right-4 z-20 p-2 text-ink hover:text-accent bg-bg/80 backdrop-blur-sm rounded-none border-2 border-line shadow-[2px_2px_0_0_currentColor] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none transition-all duration-100"
             >
               <FiX size={22} />
@@ -58,14 +68,16 @@ export default function ProjectModal({ project, onClose }) {
                     <>
                       <button
                         onClick={prevImage}
-                        aria-label="Gambar sebelumnya"
+                        type="button"
+                        aria-label="Previous image"
                         className="cursor-target absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-bg/80 text-ink hover:text-accent border-2 border-line rounded-none shadow-[2px_2px_0_0_currentColor] hover:translate-y-[calc(-50%+2px)] hover:translate-x-[2px] hover:shadow-none transition-all duration-100"
                       >
                         <FiChevronLeft size={18} />
                       </button>
                       <button
                         onClick={nextImage}
-                        aria-label="Gambar selanjutnya"
+                        type="button"
+                        aria-label="Next image"
                         className="cursor-target absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-bg/80 text-ink hover:text-accent border-2 border-line rounded-none shadow-[2px_2px_0_0_currentColor] hover:translate-y-[calc(-50%+2px)] hover:translate-x-[-2px] hover:shadow-none transition-all duration-100"
                       >
                         <FiChevronRight size={18} />
@@ -87,11 +99,11 @@ export default function ProjectModal({ project, onClose }) {
 
               <div className="p-6 md:p-10 lg:flex-1 lg:flex lg:flex-col lg:justify-center">
                 {STATUS_LABELS[project.status] && (
-                  <span className="inline-block w-fit mb-3 text-[10px] uppercase tracking-widest font-display font-medium text-accent border border-accent rounded-full px-2.5 py-1">
+                  <span className="inline-block w-fit mb-3 text-[10px] uppercase tracking-widest font-display text-accent border border-accent rounded-none px-2.5 py-1">
                     {STATUS_LABELS[project.status]}
                   </span>
                 )}
-                <h3 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-4">
+                <h3 id="project-modal-title" className="font-display text-3xl md:text-4xl text-ink mb-4">
                   {project.title}
                 </h3>
 
@@ -106,7 +118,7 @@ export default function ProjectModal({ project, onClose }) {
                     {project.tech_stack.map((tech) => (
                       <span
                         key={tech}
-                        className="text-xs uppercase tracking-wider font-medium text-accent bg-accent-soft rounded-full px-3 py-1"
+                        className="text-xs uppercase tracking-wider font-medium text-accent bg-accent-soft rounded-none px-3 py-1"
                       >
                         {tech}
                       </span>

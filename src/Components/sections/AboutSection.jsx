@@ -1,15 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
-import {
-  FaGithub,
-  FaInstagram,
-  FaLinkedin,
-  FaPython,
-} from "react-icons/fa";
-import { MdOutlineWeb } from "react-icons/md";
-import { SiAffinitydesigner } from "react-icons/si";
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import TextAnimateKata from "../../utils/TextAnimateKata";
-import Lengket from "../../utils/Lengket";
 import { Button } from "../Button/Button";
 import GlareHover from "../GlareHover";
 import FlowingMenu from "../FlowingMenu";
@@ -39,9 +31,9 @@ const StatBlock = ({ value, label }) => {
 };
 
 const Img3 = ({ imgSrc = "", className = "", alt = "" }) => {
+  if (!imgSrc) return null;
   return (
-    <motion.img
-      initial={{ scale: 1 }}
+    <img
       src={imgSrc}
       alt={alt}
       loading="lazy"
@@ -53,14 +45,14 @@ const Img3 = ({ imgSrc = "", className = "", alt = "" }) => {
 
 const ButtonSosmed = ({ child, url, className }) => {
   return (
-    <button
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
       className={`cursor-target flex items-center justify-center gap-2 border-2 border-line text-ink px-4 py-2.5 mt-3 text-[10px] md:text-xs font-display uppercase tracking-widest rounded-none transition-all duration-100 hover:border-accent hover:text-accent shadow-[2px_2px_0_0_currentColor] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none ${className}`}
-      onClick={() => {
-        window.open(url);
-      }}
     >
       {child}
-    </button>
+    </a>
   );
 };
 
@@ -70,7 +62,10 @@ const scrollToProjects = () => {
 
 const AboutSection = () => {
   const ref1 = useRef(null);
-  const { scrollYProgress: scrollYProgress1 } = useScroll();
+  const { scrollYProgress: scrollYProgress1 } = useScroll({
+    target: ref1,
+    offset: ["start end", "end start"],
+  });
   const bgY1 = useTransform(scrollYProgress1, [0, 1], ["0", "-20%"]);
 
   const [experiences, setExperiences] = useState([]);
@@ -301,6 +296,16 @@ const AboutSection = () => {
 
       {/* Experience */}
       <div className="max-w-6xl mx-auto px-6 md:px-12 py-24 md:py-32 lg:py-40 border-t border-line transition-colors duration-300">
+        <motion.p
+          className="font-display italic text-accent text-lg md:text-xl mb-4 transition-colors duration-300"
+          variants={fadeInAnim}
+          initial="initial"
+          whileInView="animate"
+          viewport={{ amount: 0.7, once: true }}
+          transition={{ duration: 1.2, delay: 0.3 }}
+        >
+          Career
+        </motion.p>
         <motion.h2
           className="font-display text-ink text-4xl md:text-6xl leading-[1.1] tracking-tight mb-16 transition-colors duration-300"
           initial={{ y: -50, opacity: 0 }}

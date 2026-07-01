@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiX, FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import { FiX, FiArrowRight } from "react-icons/fi";
+import { useModalA11y } from "../utils/useModalA11y";
 
 const events = [
   {
@@ -28,6 +29,10 @@ const events = [
 
 export default function EventPopup() {
   const [isVisible, setIsVisible] = useState(false);
+  const dialogRef = useRef(null);
+  const closePopup = () => setIsVisible(false);
+
+  useModalA11y(isVisible, closePopup, dialogRef);
 
   useEffect(() => {
     const lastSeen = localStorage.getItem("lastSeenEventPopup");
@@ -42,19 +47,17 @@ export default function EventPopup() {
     }
   }, []);
 
-  const closePopup = () => {
-    setIsVisible(true); // Sebenarnya sudah true, tapi ini untuk menutup via state
-    setIsVisible(false);
-  };
-
-
   return (
     <AnimatePresence>
       {isVisible && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/40 backdrop-blur-sm">
-          <div className="absolute inset-0" onClick={closePopup} />
+          <div className="absolute inset-0" onClick={closePopup} aria-hidden="true" />
 
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Featured Projects"
             initial={{ scale: 0.96, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.96, opacity: 0 }}
@@ -75,7 +78,9 @@ export default function EventPopup() {
                 </motion.div>
 
                 <button
+                  type="button"
                   onClick={closePopup}
+                  aria-label="Close"
                   className="absolute -top-12 right-0 md:-right-6 p-2 text-muted hover:text-accent transition-colors duration-300"
                 >
                   <FiX size={28} />
@@ -129,10 +134,11 @@ export default function EventPopup() {
             {/* Bottom Close Hint */}
             <div className="mt-8 md:mt-12 text-center">
                 <button
+                    type="button"
                     onClick={closePopup}
                     className="text-muted hover:text-accent text-[8px] md:text-[10px] uppercase tracking-[0.3em] transition-colors duration-300"
                 >
-                    Klik di mana saja untuk menutup
+                    Click anywhere to close
                 </button>
             </div>
           </motion.div>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Navbar from "./Components/Navbar/Navbar";
 import "./App.css";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import AppRoutes from "./Components/AppRoutes";
 import { useLocation } from "react-router-dom";
 import Footer from "./Components/Navbar/Footer";
@@ -14,21 +14,28 @@ export default function App() {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith("/admin");
   const { theme } = useTheme();
+  const reduceMotion = useReducedMotion();
   const [loading, setLoading] = useState(true);
 
   const isDark = theme === "dark";
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1800);
+    const timer = setTimeout(() => setLoading(false), reduceMotion ? 0 : 900);
     return () => clearTimeout(timer);
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <div className="font-sans bg-bg text-ink overflow-x-hidden relative min-h-screen">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-ink focus:text-bg focus:border-2 focus:border-accent focus:font-display focus:uppercase focus:tracking-widest focus:text-xs focus:no-underline"
+      >
+        Skip to content
+      </a>
       <AnimatePresence>{loading && <SplashScreen />}</AnimatePresence>
-      <TargetCursor />
-      <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 0 }}>
-        <DotField
+      {!reduceMotion && <TargetCursor />}
+      <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 0 }} aria-hidden="true">
+        {!reduceMotion && <DotField
           dotRadius={1.5}
           dotSpacing={14}
           cursorRadius={500}
@@ -41,16 +48,18 @@ export default function App() {
           gradientFrom={isDark ? "rgba(255, 255, 255, 0.25)" : "rgba(0, 0, 0, 0.15)"}
           gradientTo={isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.05)"}
           glowColor={isDark ? "rgba(74, 222, 128, 0.15)" : "rgba(22, 163, 74, 0.15)"}
-        />
+        />}
       </div>
       <motion.div
         className="relative z-10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.5, ease: "easeInOut" }}
+        transition={{ duration: reduceMotion ? 0 : 0.6, ease: "easeInOut" }}
       >
         {!isAdmin && <Navbar />}
-        <AppRoutes />
+        <main id="main">
+          <AppRoutes />
+        </main>
         {!isAdmin && <Footer />}
       </motion.div>
     </div>

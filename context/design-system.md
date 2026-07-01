@@ -29,6 +29,12 @@ CSS vars in `:root` (light) and `.dark` (dark), exposed as Tailwind colors:
 - ClipLoader (react-spinners) needs a hex color prop, not a Tailwind class — use `#16a34a` (matches `accent`)
 - Admin delete actions may keep red (`text-red-600`) outside the black/white/green rule for destructive-action clarity
 
+## Sharp-corner rule (consistency)
+The whole system is razor-sharp `rounded-none`: buttons, inputs, project cards, tags/badges, and modal frames all use square corners + `border`/`border-2 border-line`. The ONLY intentional round element is the tiny carousel dot indicator in `ProjectModal` (`rounded-full`). Don't introduce `rounded-lg`/`rounded-2xl`/`rounded-full` chips or cards.
+
+## Section header pattern
+Every section uses the same eyebrow voice: `font-display italic text-accent text-lg md:text-xl` (e.g. "About Me", "My Projects", "Get in Touch", "Career"). Section `h2` = `font-display text-4xl md:text-6xl tracking-tight` (no `font-semibold` — Silkscreen has one weight, so weight classes on `font-display` are inert; drop them).
+
 ## Gotchas
-- Don't reintroduce the old `Az-*` palette or hardcoded hex colors — use the tokens above
+- Don't reintroduce the old `Az-*` palette or hardcoded hex colors — use the tokens above (incl. `ClipLoader color="hsl(var(--accent))"`, not a literal hex)
 - DaisyUI is still a Tailwind plugin (`daisyui: { themes: false }`) but its themed `btn`/`card` classes etc. shouldn't be used — plain Tailwind with the tokens instead

@@ -40,10 +40,12 @@ Personal portfolio website (Reyno Nawfal Ghaisan) — single-page React + Vite a
 
 ## Gotchas
 - Theme: `<html>` gets a `dark` class toggled by `ThemeProvider` (`src/context/ThemeContext.jsx`), persisted in `localStorage('theme')`; inline script in `index.html` applies it pre-paint to avoid flash. Transition uses `react-theme-switch-animation`.
-- `vite.config.js` sets `base: "/"` and `main.jsx` uses `<Router basename="/">` — modified for clean root URL (removed `/Portofolio/`).
-- `public/404.html` + decoder script in `index.html` make deep links (e.g. `/admin`) work on GitHub Pages refresh (`pathSegmentsToKeep` is 0).
-- Navbar/Footer hidden on `/admin*` routes (see `App.jsx`)
-- `.env` (VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY) required for project data + admin login — see `.env.example`
+- `vite.config.js` sets `base: "/Portofolio/"` and `main.jsx` uses `<Router basename="/Portofolio/">` — deployed under the GitHub Pages project path `https://rey-hub1.github.io/Portofolio/`. All absolute OG/canonical/sitemap URLs use that origin. `vite.config.js` also splits vendor bundles via `build.rollupOptions.output.manualChunks` (react-vendor/motion/supabase).
+- `public/404.html` + decoder script in `index.html` make deep links (e.g. `/admin`) work on GitHub Pages refresh (`pathSegmentsToKeep` is 1, matching the one-segment project base).
+- Navbar/Footer hidden on `/admin*` routes (see `App.jsx`). Admin routes are `lazy()`-loaded in `AppRoutes.jsx` (kept out of the public bundle).
+- `.env` (VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_EMAILJS_SERVICE_ID/TEMPLATE_ID/PUBLIC_KEY) required for project data + admin login + contact form — see `.env.example`
+- SEO/social: `index.html` has OG/Twitter/canonical/theme-color meta; `public/{og-image.png,favicon-32.png,apple-touch-icon.png,robots.txt,sitemap.xml}`. Regenerate the PNGs with the Pillow script pattern if brand text changes.
+- Modal a11y: `src/utils/useModalA11y.js` (Escape-to-close, focus-on-open, Tab focus-trap, focus restore, body scroll-lock) — used by ProjectModal/ProjectsModal/ExperienceModal/EventPopup. Reduced-motion: `useReducedMotion()` in `App.jsx` gates the splash/DotField/TargetCursor; `index.css` has a global reduced-motion net.
 
 ## Working style
 Follow the `lean-coding` skill: read the Context index before exploring, read narrowly, plan briefly before

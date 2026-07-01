@@ -22,17 +22,17 @@ function NotFound() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.7, ease: "easeOut" }}
         >
-          <h2 className="font-display text-2xl md:text-4xl font-medium mb-4 tracking-tight">
-            Halaman ini <span className="italic text-accent">tidak ditemukan</span>
+          <h2 className="font-display text-2xl md:text-4xl mb-4 tracking-tight">
+            This page <span className="italic text-accent">was not found</span>
           </h2>
           <p className="text-muted text-sm md:text-base leading-relaxed mb-10">
-            Halaman yang Anda cari mungkin telah dipindahkan, dihapus, atau
-            tidak pernah ada. Mari kembali ke halaman utama.
+            The page you&apos;re looking for may have been moved, deleted, or
+            never existed. Let&apos;s get you back home.
           </p>
 
           <Link to="/" className="inline-flex">
             <Button variant="solid" className="px-10 py-3">
-              Kembali ke Beranda
+              Back to Home
             </Button>
           </Link>
         </motion.div>

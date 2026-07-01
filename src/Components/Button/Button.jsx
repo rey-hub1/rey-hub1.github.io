@@ -9,10 +9,11 @@ export const Button = ({ children, variant, className, cv = null, onClick = null
     if (!cv) return;
     const link = document.createElement("a");
     link.href = cv;
-    link.download = "";
-    link.target = "_blank";
-    link.rel = "noreferrer";
+    link.download = "Reyno-Nawfal-CV.pdf";
+    link.rel = "noopener";
+    document.body.appendChild(link);
     link.click();
+    document.body.removeChild(link);
   };
 
   return (

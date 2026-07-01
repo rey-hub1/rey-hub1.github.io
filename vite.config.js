@@ -8,7 +8,18 @@ const __dirname = path.dirname(__filename);
 
 export default defineConfig({
     plugins: [react()],
-    base: "/",
+    base: "/Portofolio/",
+    build: {
+        rollupOptions: {
+            output: {
+                manualChunks: {
+                    "react-vendor": ["react", "react-dom", "react-router-dom"],
+                    motion: ["framer-motion", "gsap"],
+                    supabase: ["@supabase/supabase-js"],
+                },
+            },
+        },
+    },
     resolve: {
         alias: {
             "@components": path.resolve(__dirname, "src/components"),

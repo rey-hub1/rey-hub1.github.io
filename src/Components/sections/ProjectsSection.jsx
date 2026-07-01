@@ -33,28 +33,29 @@ const ProjectsSection = () => {
   }, []);
 
   return (
-    <section id="projects" className="px-[8vw] w-full bg-bg pb-[15vh] pt-[10vh] transition-colors duration-300">
+    <section id="projects" className="bg-bg border-t border-line transition-colors duration-300">
+      <div className="max-w-6xl mx-auto px-6 md:px-12 py-24 md:py-32 lg:py-40">
       <div className="mb-12 md:mb-16">
-        <p className="text-accent text-sm uppercase tracking-widest mb-2">My Projects</p>
-        <h2 className="font-display text-4xl md:text-5xl font-semibold text-ink">
-          My Recent <span className="italic text-muted">Works</span>
+        <p className="font-display italic text-accent text-lg md:text-xl mb-4 transition-colors duration-300">My Projects</p>
+        <h2 className="font-display text-4xl md:text-6xl tracking-tight text-ink">
+          My Recent <span className="italic text-accent">Works</span>
         </h2>
       </div>
 
       {loading && (
         <div className="flex justify-center py-16">
-          <ClipLoader color="#16a34a" />
+          <ClipLoader color="hsl(var(--accent))" />
         </div>
       )}
 
       {error && (
         <p className="text-center text-muted py-8">
-          Gagal memuat proyek: {error}
+          Failed to load projects: {error}
         </p>
       )}
 
       {!loading && !error && projects.length === 0 && (
-        <p className="text-center text-muted py-8">Belum ada proyek.</p>
+        <p className="text-center text-muted py-8">No projects yet.</p>
       )}
 
       {!loading && !error && projects.length > 0 && (
@@ -90,6 +91,7 @@ const ProjectsSection = () => {
           setSelectedProject(project);
         }}
       />
+      </div>
     </section>
   );
 };
