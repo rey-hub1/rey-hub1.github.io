@@ -192,7 +192,7 @@ const AboutSection = () => {
           >
             <GlareHover width="100%" height="auto" background="transparent" borderRadius="0">
               <Img3
-                imgSrc="/images/about1.jpg"
+                imgSrc="/images/about1.webp"
                 className="w-full h-auto object-contain border-none"
                 alt="Reyno Nawfal"
               />
@@ -211,7 +211,7 @@ const AboutSection = () => {
             >
               <GlareHover width="100%" height="auto" background="transparent" borderRadius="0">
                 <Img3
-                  imgSrc="/images/about1.jpg"
+                  imgSrc="/images/about1.webp"
                   className="w-full h-auto object-contain border-none"
                   alt="Reyno Nawfal"
                 />

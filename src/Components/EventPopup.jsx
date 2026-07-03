@@ -8,21 +8,21 @@ const events = [
     id: 1,
     title: "LoveConnect",
     description: "Cari koneksi baru dengan cara yang lebih bermakna. Platform kencan modern untuk semua orang.",
-    image: "/images/banners/loveconnect.png",
+    image: "/images/banners/loveconnect.webp",
     link: "https://loveconnectrey.vercel.app/",
   },
   {
     id: 2,
     title: "Sudoku Master",
     description: "Uji logika Anda dengan Sudoku Master. Desain neo-brutalist dengan tantangan harian.",
-    image: "/images/banners/sudoku.png",
+    image: "/images/banners/sudoku.webp",
     link: "https://sudoku-two-omega.vercel.app/",
   },
   {
     id: 3,
     title: "Brat Generator",
     description: "Website Untuk Membuat Brat.",
-    image: "/images/banners/brat.png",
+    image: "/images/banners/brat.webp",
     link: "https://bratbretbrott-rey.vercel.app/",
   }
 ];

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { FiGithub } from "react-icons/fi";
 
 const STATUS_LABELS = {
   ongoing: "On Going",
@@ -60,9 +61,23 @@ export default function ProjectCard({ project, onClick, index = 0 }) {
       </div>
 
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-display text-lg text-ink mb-2 transition-colors duration-300 group-hover:text-accent">
-          {project.title}
-        </h3>
+        <div className="flex items-start justify-between gap-2 mb-2">
+          <h3 className="font-display text-lg text-ink transition-colors duration-300 group-hover:text-accent">
+            {project.title}
+          </h3>
+          {project.github_url && (
+            <a
+              href={project.github_url}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              aria-label="Lihat source code di GitHub"
+              className="cursor-target shrink-0 text-line hover:text-accent transition-colors mt-1"
+            >
+              <FiGithub size={16} />
+            </a>
+          )}
+        </div>
         {project.description && (
           <p className="text-muted text-sm leading-relaxed mb-3 line-clamp-2">
             {project.description}

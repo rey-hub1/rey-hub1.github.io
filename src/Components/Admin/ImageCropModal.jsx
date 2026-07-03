@@ -33,7 +33,8 @@ export default function ImageCropModal({ image, onCancel, onCropped }) {
     if (!croppedAreaPixels) return;
     setProcessing(true);
     try {
-      const file = await getCroppedImageFile(image.preview, croppedAreaPixels, image.file.name);
+      const webpName = image.file.name.replace(/\.[^.]+$/, "") + ".webp";
+      const file = await getCroppedImageFile(image.preview, croppedAreaPixels, webpName);
       onCropped(file);
     } finally {
       setProcessing(false);

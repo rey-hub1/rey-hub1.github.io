@@ -91,6 +91,26 @@ export default function AdminDashboard() {
     return true;
   };
 
+  const handleProjectReorder = async (project, direction) => {
+    const i = projects.findIndex((p) => p.id === project.id);
+    const j = direction === "up" ? i - 1 : i + 1;
+    if (j < 0 || j >= projects.length) return;
+
+    const reordered = [...projects];
+    [reordered[i], reordered[j]] = [reordered[j], reordered[i]];
+
+    const { error } = await supabase.from("projects").upsert(
+      reordered.map((p, index) => ({ id: p.id, order_index: index }))
+    );
+
+    if (error) {
+      toast.error(error.message, { position: "bottom-center", theme: "dark", transition: Slide });
+      return;
+    }
+
+    fetchProjects();
+  };
+
   const handleProjectDelete = async (project) => {
     if (!window.confirm(`Hapus project "${project.title}"?`)) return;
 
@@ -200,7 +220,12 @@ export default function AdminDashboard() {
                 <ClipLoader color="#22c55e" />
               </div>
             ) : (
-              <ProjectTable projects={projects} onEdit={setEditingProject} onDelete={handleProjectDelete} />
+              <ProjectTable
+                projects={projects}
+                onEdit={setEditingProject}
+                onDelete={handleProjectDelete}
+                onReorder={handleProjectReorder}
+              />
             )}
           </div>
         </div>

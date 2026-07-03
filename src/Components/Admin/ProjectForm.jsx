@@ -7,6 +7,7 @@ const emptyForm = {
   title: "",
   description: "",
   link: "",
+  github_url: "",
   tech_stack: "",
   order_index: 0,
   status: "normal",
@@ -25,6 +26,7 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel }) {
         title: initialValues.title || "",
         description: initialValues.description || "",
         link: initialValues.link || "",
+        github_url: initialValues.github_url || "",
         tech_stack: Array.isArray(initialValues.tech_stack)
           ? initialValues.tech_stack.join(", ")
           : "",
@@ -107,6 +109,7 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel }) {
       title: form.title,
       description: form.description,
       link: form.link,
+      github_url: form.github_url,
       images,
       image_url: images[0] || "",
       tech_stack: form.tech_stack
@@ -159,6 +162,13 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel }) {
         placeholder="Project Link (https://...)"
         className={inputClasses}
       />
+      <input
+        name="github_url"
+        value={form.github_url}
+        onChange={handleChange}
+        placeholder="GitHub Link (open source, opsional)"
+        className={inputClasses}
+      />
 
       <div className="space-y-2">
         {(existingImages.length > 0 || newFiles.length > 0) && (
@@ -205,14 +215,9 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel }) {
         placeholder="Tech stack (pisahkan dengan koma)"
         className={inputClasses}
       />
-      <input
-        type="number"
-        name="order_index"
-        value={form.order_index}
-        onChange={handleChange}
-        placeholder="Order"
-        className={inputClasses}
-      />
+      <p className="text-xs text-muted">
+        Order: #{form.order_index} — atur urutan lewat panah naik/turun di tabel.
+      </p>
       <select
         name="status"
         value={form.status}

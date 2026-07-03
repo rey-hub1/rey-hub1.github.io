@@ -45,6 +45,7 @@ create policy "Authenticated write access" on projects for all
 ## Image storage (`project-images` bucket)
 - Migration `20260610000001_project_images_bucket.sql` creates a public `project-images` Storage bucket + RLS policies (public read, authenticated write/update/delete).
 - `ProjectForm.jsx` uploads the chosen file to `project-images/<uuid>.<ext>` via `supabase.storage`, then stores the resulting `getPublicUrl()` result in `image_url` (still a plain text column — only the URL is in Postgres, the file lives in Storage).
+- Every upload goes through `ImageCropModal.jsx` → `cropImage.js`'s `getCroppedImageFile`, which now outputs `image/webp` by default (canvas `toBlob`) — filename extension is forced to `.webp` before upload, so all new project images land in Storage as webp.
 - Old image files aren't deleted from Storage when a project's image is replaced or the project is removed (manual cleanup in Storage if needed).
 
 ## Gotchas
@@ -64,6 +65,11 @@ create policy "Authenticated write access" on projects for all
 - `projects.images`: `text[]` (default `'{}'`), holds multiple image URLs from `project-images` bucket. `image_url` kept in sync as `images[0]` for back-compat.
 - `ProjectForm.jsx` supports multi-file upload, shows thumbnails of existing + new images with remove buttons. Each newly selected file goes through `ImageCropModal.jsx` (react-easy-crop, 16:9, draggable + zoom) before being added — `src/lib/cropImage.js` renders the crop to a canvas and returns a `File`.
 - `ProjectCard.jsx` shows `image_url || images[0]` as cover. `ProjectModal.jsx` shows a carousel (prev/next arrows + dots) over `images` (falls back to `[image_url]` if `images` empty).
+
+## Migration `20260703000000_project_github_url.sql`
+- `projects.github_url`: `text`, nullable. Optional GitHub repo link, separate from `link` (live demo/deploy URL).
+- `ProjectForm.jsx` has an input for it. `ProjectCard.jsx` shows a small GitHub icon next to the title (opens repo in new tab, `stopPropagation` so it doesn't trigger the card's modal-open click); `ProjectModal.jsx` shows a "Source Code" button next to "Visit Project".
+- `order_index` is no longer hand-edited in `ProjectForm` (shown read-only) — `ProjectTable.jsx` has up/down arrow buttons per row; `AdminDashboard.handleProjectReorder` swaps the two rows' positions and renumbers the whole list's `order_index` (0-based, by current sorted position) via a single `upsert`, so it's correct even with duplicate/gappy existing values.
 
 ## Migration `20260611000000_site_settings_project_status_experience_modal.sql`
 - `site_settings` (single row, `id=1`): `cv_url`. Public read, authenticated write. Admin "Settings" tab (`SettingsForm.jsx`) uploads a PDF/doc to the `site-assets` bucket and stores the public URL here. `HeroSection.jsx` fetches `cv_url` and only shows the "Download CV" button if set.

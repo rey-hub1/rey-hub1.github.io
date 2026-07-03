@@ -7,7 +7,7 @@ const createImage = (url) =>
     image.src = url;
   });
 
-export async function getCroppedImageFile(imageSrc, croppedAreaPixels, fileName, mimeType = "image/jpeg") {
+export async function getCroppedImageFile(imageSrc, croppedAreaPixels, fileName, mimeType = "image/webp") {
   const image = await createImage(imageSrc);
   const canvas = document.createElement("canvas");
   canvas.width = croppedAreaPixels.width;

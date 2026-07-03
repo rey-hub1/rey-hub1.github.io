@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiX, FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { FiX, FiArrowRight, FiChevronLeft, FiChevronRight, FiGithub } from "react-icons/fi";
 import { Button } from "../Button/Button";
 import { useModalA11y } from "../../utils/useModalA11y";
 
@@ -161,18 +161,32 @@ export default function ProjectModal({ project, onClose, index, total }) {
                   </div>
                 )}
 
-                {project.link && project.status !== "private" && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-fit"
-                  >
-                    <Button variant="outline">
-                      Visit Project <FiArrowRight />
-                    </Button>
-                  </a>
-                )}
+                <div className="flex flex-wrap gap-3">
+                  {project.link && project.status !== "private" && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-fit"
+                    >
+                      <Button variant="outline">
+                        Visit Project <FiArrowRight />
+                      </Button>
+                    </a>
+                  )}
+                  {project.github_url && (
+                    <a
+                      href={project.github_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-fit"
+                    >
+                      <Button variant="outline">
+                        <FiGithub /> Source Code
+                      </Button>
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </motion.div>
