@@ -12,7 +12,13 @@ const ProjectsSection = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
   const [showAllModal, setShowAllModal] = useState(false);
+
+  const openProject = (project, idx) => {
+    setSelectedProject(project);
+    setSelectedIndex(idx);
+  };
 
   useEffect(() => {
     const fetchProjects = async () => {
@@ -61,11 +67,12 @@ const ProjectsSection = () => {
       {!loading && !error && projects.length > 0 && (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {projects.slice(0, PREVIEW_COUNT).map((project) => (
+            {projects.slice(0, PREVIEW_COUNT).map((project, i) => (
               <ProjectCard
                 key={project.id}
                 project={project}
-                onClick={() => setSelectedProject(project)}
+                index={i}
+                onClick={() => openProject(project, i)}
               />
             ))}
           </div>
@@ -81,14 +88,22 @@ const ProjectsSection = () => {
         </>
       )}
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal
+        project={selectedProject}
+        index={selectedIndex}
+        total={projects.length}
+        onClose={() => {
+          setSelectedProject(null);
+          setSelectedIndex(null);
+        }}
+      />
       <ProjectsModal
         open={showAllModal}
         projects={projects}
         onClose={() => setShowAllModal(false)}
-        onSelectProject={(project) => {
+        onSelectProject={(project, idx) => {
           setShowAllModal(false);
-          setSelectedProject(project);
+          openProject(project, idx);
         }}
       />
       </div>

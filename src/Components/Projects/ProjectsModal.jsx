@@ -40,11 +40,12 @@ export default function ProjectsModal({ open, projects, onClose, onSelectProject
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-              {projects.map((project) => (
+              {projects.map((project, i) => (
                 <ProjectCard
                   key={project.id}
                   project={project}
-                  onClick={() => onSelectProject(project)}
+                  index={i}
+                  onClick={() => onSelectProject(project, i)}
                 />
               ))}
             </div>

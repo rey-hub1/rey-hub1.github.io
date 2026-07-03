@@ -9,7 +9,7 @@ const STATUS_LABELS = {
   private: "Private",
 };
 
-export default function ProjectModal({ project, onClose }) {
+export default function ProjectModal({ project, onClose, index, total }) {
   const images = project
     ? Array.isArray(project.images) && project.images.length
       ? project.images
@@ -19,11 +19,18 @@ export default function ProjectModal({ project, onClose }) {
     : [];
 
   const [imageIndex, setImageIndex] = useState(0);
+  const [ratio, setRatio] = useState(null); // naturalWidth / naturalHeight of current image
   const dialogRef = useRef(null);
 
   useEffect(() => {
     setImageIndex(0);
   }, [project]);
+
+  useEffect(() => {
+    setRatio(null);
+  }, [imageIndex, project]);
+
+  const isPortrait = ratio !== null && ratio < 1;
 
   useModalA11y(!!project, onClose, dialogRef);
 
@@ -44,9 +51,22 @@ export default function ProjectModal({ project, onClose }) {
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
-            className="relative w-full max-w-3xl lg:max-w-5xl z-10 max-h-[90vh] overflow-y-auto no-scrollbar bg-bg border-2 border-line transition-colors duration-300"
+            className={`relative w-full z-10 max-h-[90vh] overflow-y-auto no-scrollbar bg-bg border-2 border-line transition-colors duration-300 [clip-path:polygon(32px_0,100%_0,100%_calc(100%-20px),calc(100%-20px)_100%,0_100%,0_32px)] ${
+              isPortrait ? "max-w-3xl lg:max-w-5xl" : "max-w-3xl"
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
+            {typeof index === "number" && (
+              <span
+                aria-hidden="true"
+                className="absolute top-0 left-0 z-10 w-8 h-8 bg-ink [clip-path:polygon(0_0,100%_0,0_100%)]"
+              >
+                <span className="absolute top-1 left-1 font-display text-[10px] leading-none text-bg select-none">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </span>
+            )}
+
             <button
               type="button"
               onClick={onClose}
@@ -56,13 +76,19 @@ export default function ProjectModal({ project, onClose }) {
               <FiX size={22} />
             </button>
 
-            <div className="flex flex-col lg:flex-row">
+            <div className={`flex flex-col ${isPortrait ? "lg:flex-row lg:items-center" : ""}`}>
               {images.length > 0 && (
-                <div className="relative w-full lg:w-1/2 aspect-video lg:aspect-auto overflow-hidden bg-surface shrink-0 group">
+                <div
+                  className={`relative overflow-hidden bg-surface shrink-0 group ${
+                    isPortrait ? "w-full lg:w-[42%]" : "w-full"
+                  }`}
+                  style={{ aspectRatio: ratio ?? 16 / 9 }}
+                >
                   <img
                     src={images[imageIndex]}
                     alt={project.title}
-                    className="w-full h-full object-cover"
+                    onLoad={(e) => setRatio(e.target.naturalWidth / e.target.naturalHeight)}
+                    className="w-full h-full object-contain"
                   />
                   {images.length > 1 && (
                     <>
@@ -97,11 +123,20 @@ export default function ProjectModal({ project, onClose }) {
                 </div>
               )}
 
-              <div className="p-6 md:p-10 lg:flex-1 lg:flex lg:flex-col lg:justify-center">
-                {STATUS_LABELS[project.status] && (
-                  <span className="inline-block w-fit mb-3 text-[10px] uppercase tracking-widest font-display text-accent border border-accent rounded-none px-2.5 py-1">
-                    {STATUS_LABELS[project.status]}
-                  </span>
+              <div className={`p-6 md:p-10 ${isPortrait ? "lg:flex-1" : ""}`}>
+                {(typeof index === "number" || STATUS_LABELS[project.status]) && (
+                  <div className="mb-3 flex flex-wrap items-center gap-3">
+                    {typeof index === "number" && typeof total === "number" && (
+                      <span className="font-display text-[11px] tracking-widest text-muted">
+                        FILE N&deg;{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+                      </span>
+                    )}
+                    {STATUS_LABELS[project.status] && (
+                      <span className="bg-accent text-bg font-display text-[10px] uppercase tracking-widest pl-4 pr-2.5 py-1 [clip-path:polygon(8px_0,100%_0,100%_100%,8px_100%,0_50%)]">
+                        {STATUS_LABELS[project.status]}
+                      </span>
+                    )}
+                  </div>
                 )}
                 <h3 id="project-modal-title" className="font-display text-3xl md:text-4xl text-ink mb-4">
                   {project.title}
@@ -114,11 +149,11 @@ export default function ProjectModal({ project, onClose }) {
                 )}
 
                 {Array.isArray(project.tech_stack) && project.tech_stack.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mb-8">
+                  <div className="flex flex-wrap gap-x-1.5 gap-y-2 mb-8 pt-4 border-t border-line">
                     {project.tech_stack.map((tech) => (
                       <span
                         key={tech}
-                        className="text-xs uppercase tracking-wider font-medium text-accent bg-accent-soft rounded-none px-3 py-1"
+                        className="text-xs uppercase tracking-wider text-accent before:content-['/'] before:mr-2 before:text-line first:before:content-none"
                       >
                         {tech}
                       </span>
