@@ -22,7 +22,8 @@ const menuItems = navigation.map((item) => ({
 
 const socialItems = [
     { label: "Instagram", link: "https://www.instagram.com/reyyn23/" },
-    { label: "GitHub", link: "https://github.com/" },
+    { label: "GitHub", link: "https://github.com/reyyn23" },
+    { label: "LinkedIn", link: "https://www.linkedin.com/in/reyno-nawfal-ghaisan-7a9b68341/" },
 ];
 
 export default function Navbar() {
