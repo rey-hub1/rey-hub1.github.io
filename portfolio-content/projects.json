@@ -1,0 +1,506 @@
+[
+  {
+    "id": "7af6b3d1-ebff-5131-ac73-4cbbae88289f",
+    "title": "Giftin",
+    "description": "Platform hadiah digital personal. Katalog interaktif memperlihatkan template ulang tahun, permintaan maaf, pernikahan, dan momen lain. Coba salah satu pengalaman penerima dari katalog.",
+    "link": "https://giftin.my.id/",
+    "image_url": "/portfolio-content/images/989c0e533a58bb2223d0f8dbc58c94a4ed6baaf053e5d76934fa4032eb92a844.webp",
+    "tech_stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Motion"
+    ],
+    "created_at": "2026-12-04T19:12:58.683075+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/989c0e533a58bb2223d0f8dbc58c94a4ed6baaf053e5d76934fa4032eb92a844.webp",
+      "/portfolio-content/images/2f378bb3cb7b94ac90c2da25ed6593892f6e009aabab57d00ec4d047a2080fb9.webp",
+      "/portfolio-content/images/db61c5741feba955ecd0e212d42e1ddc5ccd8bf3acb8b341c76a56dbe8cadb76.webp",
+      "/portfolio-content/images/fa2f03d7aaf8932697aff0c428a1a7ac692c389ce7eece99668c90707b3968d7.webp",
+      "/portfolio-content/images/03ab48c4fd416fba1a6f9b56315a4fcfa6e7811750f6c440364ce1e49f6e63d4.webp",
+      "/portfolio-content/images/6fafe4b52df78a5c7a9b42ca0d41fcccf9878fef3cef052475b7b794079497d0.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/giftin-showcase",
+    "order_index": 0
+  },
+  {
+    "id": "7fe4d934-1daa-5538-b1ac-996c3bb755a4",
+    "title": "ReLife",
+    "description": "Dashboard produktivitas yang bisa di-host sendiri untuk fokus, kebiasaan, target, keuangan, dan catatan. Dikembangkan dari proyek open-source LifeOS karya Edris Ranjbar.",
+    "link": "",
+    "image_url": "/portfolio-content/images/c1248fd96388e8883ec6a31ffc793473c27db979117c0c5f40f87deaa0cc7a0a.webp",
+    "tech_stack": [
+      "JavaScript",
+      "Express",
+      "PostgreSQL",
+      "PWA"
+    ],
+    "created_at": "2026-12-04T19:12:58.689175+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/c1248fd96388e8883ec6a31ffc793473c27db979117c0c5f40f87deaa0cc7a0a.webp",
+      "/portfolio-content/images/79533b92d0f4c53764b34fe2267232fc7fb276a38a83f93abb8b7a129bc14a8e.webp",
+      "/portfolio-content/images/efcd69194fd7dc131049e2bf1fe6b175aea7d956cfddfe75319d7b48d6a5a645.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/relife",
+    "order_index": 1
+  },
+  {
+    "id": 7,
+    "title": "Truth or Truth",
+    "description": "Permainan kartu pertanyaan tanpa tantangan untuk pasangan, teman, dan keluarga. Ada sembilan mode dalam bahasa Indonesia dan Inggris, termasuk Obrolan Dalam dan Versus.",
+    "link": "https://longconnect.vercel.app/",
+    "image_url": "/portfolio-content/images/c51d2d832a393be157b37ee06bf7056105e0ce0fb423f88fae1acfa3ad05ac08.webp",
+    "tech_stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "order_index": 2,
+    "created_at": "2026-07-03T10:41:55.503104+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/c51d2d832a393be157b37ee06bf7056105e0ce0fb423f88fae1acfa3ad05ac08.webp",
+      "/portfolio-content/images/ee2cb20acd268706e310e75d58bae48cf485d10bc70fd43d422ee4884aeda305.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/LoveConnect"
+  },
+  {
+    "id": "7417be3c-48f7-5012-9a4a-7fd086668c59",
+    "title": "Nilam Garden Farm",
+    "description": "Website pemasok sayur segar di Subang. Menampilkan katalog hasil panen dan informasi kerja sama untuk restoran, katering, dan bisnis lain.",
+    "link": "https://nilam-garden-farm.vercel.app/",
+    "image_url": "/portfolio-content/images/edb22967ee15f6f48b425e3058537c8523e115a9253ee228ec59813a88b2242a.webp",
+    "tech_stack": [
+      "JavaScript",
+      "CSS",
+      "Vite"
+    ],
+    "created_at": "2026-12-04T19:12:58.693807+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/edb22967ee15f6f48b425e3058537c8523e115a9253ee228ec59813a88b2242a.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/nilam-garden-farm",
+    "order_index": 3
+  },
+  {
+    "id": 8,
+    "title": "Candaria",
+    "description": "Candaria adalah aplikasi kasir (Point of Sales) modern yang dirancang untuk mempermudah pengelolaan operasional\n  toko Anda sehari-hari. Melalui aplikasi ini, Anda dapat melakukan transaksi penjualan dengan cepat, mengelola\n  ketersediaan stok barang yang terpotong otomatis, mencatat arus kas (pemasukan dan pengeluaran), hingga\n  mengurus bagi hasil barang titipan (konsinyasi) dari supplier. Aplikasi ini juga dilengkapi dengan fitur-fitur\n  unik pendukung operasional seperti pencatatan \"titip kembalian\", pelaporan riwayat transaksi yang lengkap, dan\n  notifikasi via WhatsApp. Didesain agar sangat mudah digunakan (user-friendly) dan responsif, Anda bisa memantau\n  serta menjalankan sistem kasir ini dengan nyaman, baik melalui komputer kasir maupun langsung dari handphone\n  Anda.",
+    "link": "",
+    "image_url": "/portfolio-content/images/f10a00df6f991003d4a5740425730bbe120633bd84fd820668a8222b9abffe99.jpg",
+    "tech_stack": [
+      "react",
+      "laravel",
+      "waha"
+    ],
+    "order_index": 4,
+    "created_at": "2026-07-03T11:23:26.391905+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/f10a00df6f991003d4a5740425730bbe120633bd84fd820668a8222b9abffe99.jpg",
+      "/portfolio-content/images/72058f522f8f86c564490096b965290190c120e1d341b276175ed91b0e4ecdcc.jpg",
+      "/portfolio-content/images/8cafcd402d36600d9ca55cdf03713f23c26f7eb68dc009332ff23e25f19b3d0a.jpg"
+    ],
+    "github_url": "https://github.com/rey-hub1/candaria"
+  },
+  {
+    "id": "8552dbcc-8ba0-57ca-978d-787dca5f65f6",
+    "title": "notimposible.",
+    "description": "Latihan belajar ala Feynman. Ambil topik acak, riset dengan timer, lalu rekam penjelasan singkat. Riwayat sesi tersimpan di browser.",
+    "link": "https://reyno-project-demos.vercel.app/notimposible/",
+    "image_url": "/portfolio-content/images/78d15bae718c4a361e67ecb0d9da1bd4e53f91065781cea2a09b873155dcfffd.webp",
+    "tech_stack": [
+      "JavaScript",
+      "IndexedDB",
+      "MediaRecorder"
+    ],
+    "created_at": "2026-12-04T19:12:58.695417+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/78d15bae718c4a361e67ecb0d9da1bd4e53f91065781cea2a09b873155dcfffd.webp",
+      "/portfolio-content/images/3b6ba1771e1136d940315e2f1137de31bafaa5c2111382f4b8236f3ba9ec3f7c.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/notimposible-showcase",
+    "order_index": 5
+  },
+  {
+    "id": "148ddb31-ebee-5425-a2b6-c920a80d2677",
+    "title": "Size Chart Maker",
+    "description": "Pembuat size chart untuk celana, baju, dan jaket. Pengukuran mengubah sketsa secara langsung dan bisa diekspor menjadi PNG siap dibagikan.",
+    "link": "https://reyno-size-chart.vercel.app/",
+    "image_url": "/portfolio-content/images/ef4274234056d6bae554438ff20b51a2bac5b2ae04ead700ed018abb80d23b00.webp",
+    "tech_stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Canvas"
+    ],
+    "created_at": "2026-12-04T19:12:58.695728+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/ef4274234056d6bae554438ff20b51a2bac5b2ae04ead700ed018abb80d23b00.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/size-chart-maker-showcase",
+    "order_index": 6
+  },
+  {
+    "id": "8e0b1b29-1f64-5cd2-9e13-64f37b32a0b8",
+    "title": "chess.in",
+    "description": "Arena latihan catur dengan Stockfish yang berjalan di browser. Mainkan posisi sendiri melawan engine, lalu tinjau langkah permainan.",
+    "link": "https://reyno-chess-in.vercel.app/",
+    "image_url": "/portfolio-content/images/c403fc5cd006ba7774fb74fbd249f85523dca6b05f751c7c6fcc72266e808b29.webp",
+    "tech_stack": [
+      "Next.js",
+      "TypeScript",
+      "Stockfish",
+      "WebAssembly"
+    ],
+    "created_at": "2026-12-04T19:12:58.695984+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/c403fc5cd006ba7774fb74fbd249f85523dca6b05f751c7c6fcc72266e808b29.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/chess-in-showcase",
+    "order_index": 7
+  },
+  {
+    "id": "0ca01350-b45a-5ede-92c9-40e8384561b5",
+    "title": "ModelBench",
+    "description": "Alat lokal untuk menguji model yang ditawarkan router AI. Demo memakai angka simulasi untuk membandingkan waktu token pertama, durasi total, dan jumlah error.",
+    "link": "https://reyno-project-demos.vercel.app/modelbench/",
+    "image_url": "/portfolio-content/images/de49d26d67f3445ad6339efba0659e46e87d96a5c131805b7d82a6825a34e4cc.webp",
+    "tech_stack": [
+      "React",
+      "TypeScript",
+      "FastAPI"
+    ],
+    "created_at": "2026-12-04T19:12:58.696225+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/de49d26d67f3445ad6339efba0659e46e87d96a5c131805b7d82a6825a34e4cc.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/modelbench-showcase",
+    "order_index": 8
+  },
+  {
+    "id": "74eed66a-18e8-5b59-97c8-d59062465ef9",
+    "title": "FotoKita Blur",
+    "description": "Aplikasi kamera lokal yang memulai efek blur, bingkai foto, dan suara shutter saat subjek diam sejenak. Mendukung tema bingkai, gestur tangan, dan perekaman. Screenshot memakai umpan kamera sintetis.",
+    "link": "",
+    "image_url": "/portfolio-content/images/702bead7d02d5c8dbbc272d09082239f7a4676dd4545979ae5d6241c67e35ff4.webp",
+    "tech_stack": [
+      "Python",
+      "OpenCV",
+      "MediaPipe",
+      "FFmpeg"
+    ],
+    "created_at": "2026-12-04T19:12:58.696909+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/702bead7d02d5c8dbbc272d09082239f7a4676dd4545979ae5d6241c67e35ff4.webp",
+      "/portfolio-content/images/b083d1c464080cbbbf71772ba0e46e7478b26813b4d0b9784c19bfb8ddb01e95.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/fotokita-blur-showcase",
+    "order_index": 9
+  },
+  {
+    "id": "3692f617-c23d-5d8d-a69a-6c1b014ded0f",
+    "title": "VisualScrape Search",
+    "description": "Ekstensi Chrome yang membuka pencarian stok foto dan video lintas situs dari satu kata kunci, lalu mengelompokkan tab secara otomatis.",
+    "link": "",
+    "image_url": "/portfolio-content/images/b0a5eaaff235189055becc2fb48194efac5952bdd36d3d601111e4c05d2004b6.webp",
+    "tech_stack": [
+      "JavaScript",
+      "Chrome Extensions",
+      "CSS"
+    ],
+    "created_at": "2026-12-04T19:12:58.697391+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/b0a5eaaff235189055becc2fb48194efac5952bdd36d3d601111e4c05d2004b6.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/visualscrape-showcase",
+    "order_index": 10
+  },
+  {
+    "id": "820348d6-5618-552c-bfb0-e7eb744a0bc9",
+    "title": "Video Sorter",
+    "description": "Antarmuka untuk meninjau klip, memilih kategori, dan melihat progres penandaan. Demo memakai klip contoh dan menyimpan kategori di browser.",
+    "link": "https://reyno-project-demos.vercel.app/video-sorter/",
+    "image_url": "/portfolio-content/images/84abb2a5cd93a011937e4dabcc0e69130df302fd6e47f6b4e1e96f0054062a0c.webp",
+    "tech_stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "created_at": "2026-12-04T19:12:58.697882+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/84abb2a5cd93a011937e4dabcc0e69130df302fd6e47f6b4e1e96f0054062a0c.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/Video-Sorter",
+    "order_index": 11
+  },
+  {
+    "id": "b225f8b6-6dd6-578d-bf11-822bb79cfd2d",
+    "title": "blank.screen",
+    "description": "Ubah monitor jadi lampu ambient atau DJ. Pilih preset seperti Aurora Rumbai dan Rainbow Cycle, atur tempo serta kecerahan, lalu tampilkan efek di seluruh layar atau hanya di bagian tepi.",
+    "link": "https://blank-screen.vercel.app/",
+    "image_url": "/portfolio-content/images/7c72065e927c79b04364e25c7016995f10eccf9492808cd1563017c62e1086f3.webp",
+    "tech_stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "CSS"
+    ],
+    "created_at": "2026-12-05T02:33:26.712247+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/7c72065e927c79b04364e25c7016995f10eccf9492808cd1563017c62e1086f3.webp",
+      "/portfolio-content/images/4d6b5fde6d68e618956e8f8c758e20dafce05305c3eb8fbea30f4a1cead3a3cd.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/blank.screen",
+    "order_index": 12
+  },
+  {
+    "id": "82db748f-843c-56b2-97a8-7e01a1ad5f1f",
+    "title": "RN.Studio",
+    "description": "Aplikasi desktop lokal untuk pengelolaan produk, stok bahan, biaya produksi, dan aset visual. Screenshot menampilkan data contoh.",
+    "link": "",
+    "image_url": "/portfolio-content/images/8fca327b8de548da521e7d1bae2d6b4028e99a10d928c389e1b575cc05852727.webp",
+    "tech_stack": [
+      "FastAPI",
+      "SQLite",
+      "Tauri",
+      "JavaScript"
+    ],
+    "created_at": "2026-12-04T19:12:58.699780+00:00",
+    "status": "private",
+    "images": [
+      "/portfolio-content/images/8fca327b8de548da521e7d1bae2d6b4028e99a10d928c389e1b575cc05852727.webp",
+      "/portfolio-content/images/f5175a8a2c299e7b9568184f3a351f3aae5f23c835277284db0d1f095dcead89.webp"
+    ],
+    "github_url": null,
+    "order_index": 13
+  },
+  {
+    "id": "05c3fbdf-af4f-51f4-baa6-253b1f7ebf18",
+    "title": "House Edge",
+    "description": "Lab simulasi blackjack dan heads-up Texas Hold’em. Mendukung pengujian aturan kartu, giliran, dan strategi lokal dengan chip virtual.",
+    "link": "",
+    "image_url": "/portfolio-content/images/3f6bdb3313b9c8f6ff9bd30d79304086bde8b8041e4dcab40900beedb28445a7.webp",
+    "tech_stack": [
+      "JavaScript",
+      "Node.js",
+      "poker-engine-ts"
+    ],
+    "created_at": "2026-12-04T19:12:58.700468+00:00",
+    "status": "private",
+    "images": [
+      "/portfolio-content/images/3f6bdb3313b9c8f6ff9bd30d79304086bde8b8041e4dcab40900beedb28445a7.webp"
+    ],
+    "github_url": null,
+    "order_index": 14
+  },
+  {
+    "id": "9aad0737-5361-55ce-af63-ad944b209a12",
+    "title": "Forex Research Bot",
+    "description": "Alat riset lokal untuk memvalidasi data MT5, menghasilkan sinyal simulasi, dan membandingkan backtest XAUUSD. Screenshot menampilkan hasil historis.",
+    "link": "",
+    "image_url": "/portfolio-content/images/d543c59af6f27748b7878c37b514d39dd78af3c0b57aea6213186746869c1067.webp",
+    "tech_stack": [
+      "Python",
+      "Streamlit",
+      "Pandas",
+      "Plotly"
+    ],
+    "created_at": "2026-12-04T19:12:58.705321+00:00",
+    "status": "private",
+    "images": [
+      "/portfolio-content/images/d543c59af6f27748b7878c37b514d39dd78af3c0b57aea6213186746869c1067.webp",
+      "/portfolio-content/images/b7638a1904b20f0b8ba6f797010043e1b5561fac6ba8249c88ee167724c4ad7f.webp"
+    ],
+    "github_url": null,
+    "order_index": 15
+  },
+  {
+    "id": 6,
+    "title": "Arguji",
+    "description": "app buat uji argumen kamu. Tulis pendapat, AI langsung bedah — bilang dia lebih condong setuju atau enggak, kasih skor 0-100, terus lempar pertanyaan-pertanyaan yang nyerang titik lemah argumenmu. Kamu bisa bela balik tiap pertanyaan, skor bisa naik atau turun tergantung kuat gak jawabanmu. Semua perkara kesimpan otomatis, bisa dibuka lagi kapan aja, hasilnya juga bisa disalin buat dibagiin. Ada juga mode latihan: AI kasih topik acak (politik, ekonomi, teknologi, dll) plus posisi yang dipaksa — kadang posisi yang gak kamu setujui — tugas kamu bela posisi itu sekuat mungkin, biar makin terlatih mikir dari sudut pandang lawan.",
+    "link": "https://arguji.vercel.app/",
+    "image_url": "/portfolio-content/images/db1552befe873239f4a46c717f9763c7939f51a6cebc510727956dea38a9d62a.jpg",
+    "tech_stack": [
+      "react"
+    ],
+    "order_index": 16,
+    "created_at": "2026-07-03T10:35:34.287857+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/db1552befe873239f4a46c717f9763c7939f51a6cebc510727956dea38a9d62a.jpg",
+      "/portfolio-content/images/569eae386196e2afed607697bc65213dfa99214e85060f588ad10be549f0ca70.jpg"
+    ],
+    "github_url": "https://github.com/rey-hub1/arguji"
+  },
+  {
+    "id": 9,
+    "title": "Perbandingan subsidi mbg dan bensin",
+    "description": "Web ini adalah alat simulasi interaktif untuk membandingkan beban anggaran subsidi BBM dengan biaya program Makan Bergizi Gratis (MBG) secara transparan, di mana kamu bisa mengatur sendiri variabel harga jual BBM untuk melihat secara langsung bagaimana perubahan harga tersebut mempengaruhi beban negara per bulan maupun per tahun dibandingkan dengan alokasi dana untuk program MBG.",
+    "link": "https://bbmvsmbg.vercel.app/",
+    "image_url": "/portfolio-content/images/757e41169865cfa4397661952efb1706ff61d15c6d6df3fae24404033bf2a19e.webp",
+    "tech_stack": [
+      "react"
+    ],
+    "order_index": 17,
+    "created_at": "2026-07-03T11:31:02.269706+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/757e41169865cfa4397661952efb1706ff61d15c6d6df3fae24404033bf2a19e.webp",
+      "/portfolio-content/images/6e370706cd97f6440a1068dc4b97d8f50c9b14773153ba86e53b51f64415ae39.webp"
+    ],
+    "github_url": "https://github.com/rey-hub1/bbmvsmbg"
+  },
+  {
+    "id": 10,
+    "title": "Lyric Vidio Studio",
+    "description": "Ini adalah platform berbasis AI local yang memudahkan kamu membuat video lirik lagu secara instan dengan fitur otomatisasi transkripsi, pengaturan timing yang presisi, serta pilihan gaya visual dan kualitas render yang bisa disesuaikan. Alat ini dilengkapi dengan teknologi canggih seperti pemisahan vokal (Demucs) untuk hasil optimal pada lagu berjenis musik keras, serta dukungan berbagai model engine (seperti Whisper) untuk memastikan akurasi lirik, sehingga kamu bisa menghasilkan video lirik estetik dengan cepat tanpa perlu melakukan editing manual dari awal.",
+    "link": "",
+    "image_url": "/portfolio-content/images/b5779b210ec2ca9a0c4bfeac729450bf14227ca9ed403a30344199cefb09c483.jpg",
+    "tech_stack": [
+      "python",
+      "react",
+      "ollama",
+      "whisper(costum)"
+    ],
+    "order_index": 18,
+    "created_at": "2026-07-04T14:48:15.983603+00:00",
+    "status": "private",
+    "images": [
+      "/portfolio-content/images/b5779b210ec2ca9a0c4bfeac729450bf14227ca9ed403a30344199cefb09c483.jpg"
+    ],
+    "github_url": null
+  },
+  {
+    "id": 11,
+    "title": "MotivApp",
+    "description": "ini adalah  MotivApp adalah aplikasi pembuat video otomatis berbasis kecerdasan buatan\n  (AI) yang dirancang untuk memudahkan Anda menghasilkan konten video\n  motivasi singkat. Aplikasi ini bekerja dengan cara mengunduh audio dari\n  berbagai sumber seperti podcast atau pidato, secara otomatis membuat\n  transkripsi teksnya, lalu menggunakan AI untuk menyeleksi bagian-bagian\n  terbaik yang paling memotivasi. Selanjutnya, klip-klip pilihan tersebut\n  akan digabungkan secara otomatis menjadi sebuah video pendek berformat\n  .mp4  yang siap untuk Anda bagikan ke media sosial. Dengan antarmuka yang\n  praktis, alat ini sangat cocok bagi siapa saja yang ingin membuat konten\n  video menarik dengan cepat dan efisien tanpa perlu keahlian mengedit video\n  yang rumit.",
+    "link": "",
+    "image_url": "/portfolio-content/images/f4feb60ea0aa446aa8a817e29a0e55ca18e74151ef6918bf94747c2927cce4f2.jpg",
+    "tech_stack": [
+      "python",
+      "whisper",
+      "react"
+    ],
+    "order_index": 19,
+    "created_at": "2026-07-04T15:00:29.271705+00:00",
+    "status": "private",
+    "images": [
+      "/portfolio-content/images/f4feb60ea0aa446aa8a817e29a0e55ca18e74151ef6918bf94747c2927cce4f2.jpg",
+      "/portfolio-content/images/6c18f32483539313514d729ccc8abafdd33fa4ac9214ecace4e5894b410badd9.jpg",
+      "/portfolio-content/images/e0e8a3293d2162ce519ab3442983617ea1fefefdef4632e60cc2965accb8bd0a.jpg",
+      "/portfolio-content/images/6992f8ac89970c4f0b82a876aafce64a6e654db48c33e865d5a837c07ef59974.jpg",
+      "/portfolio-content/images/c58b11f1cd401a9cacbc8a947b5e8c85261a0aebfab6cdb5006f838cad5b49e8.jpg"
+    ],
+    "github_url": null
+  },
+  {
+    "id": 12,
+    "title": "Goread",
+    "description": "aplkasi manajemen perpus",
+    "link": "",
+    "image_url": "/portfolio-content/images/2942eba4459ee8e6d07bc9c3c94073cbdd7fad9688cfed066b81fde17b007155.jpg",
+    "tech_stack": [
+      "react",
+      "laravel"
+    ],
+    "order_index": 20,
+    "created_at": "2026-07-04T15:07:29.169425+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/2942eba4459ee8e6d07bc9c3c94073cbdd7fad9688cfed066b81fde17b007155.jpg",
+      "/portfolio-content/images/ada16be363829f413ae83be319c0598506c8f270348a650225d079ba576afe9b.jpg",
+      "/portfolio-content/images/ada16be363829f413ae83be319c0598506c8f270348a650225d079ba576afe9b.jpg",
+      "/portfolio-content/images/ce678d88b9638d000e20ad96132be1f89a2c17ad94f670352e38fbb4df5f6fb3.jpg"
+    ],
+    "github_url": "https://github.com/rey-hub1/E-Perpus-Smekda"
+  },
+  {
+    "id": 13,
+    "title": "Bratbretbrot",
+    "description": "Brat photo generator",
+    "link": "https://bratbretbrott-rey.vercel.app/",
+    "image_url": "/portfolio-content/images/1374e84abca0af52c92257be6cee96500c49007d57d480b2535294be3edc5249.jpg",
+    "tech_stack": [
+      "react"
+    ],
+    "order_index": 21,
+    "created_at": "2026-07-04T18:24:43.649985+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/1374e84abca0af52c92257be6cee96500c49007d57d480b2535294be3edc5249.jpg"
+    ],
+    "github_url": "https://github.com/rey-hub1/bratbretbrott-showcase"
+  },
+  {
+    "id": 14,
+    "title": "Sudoku",
+    "description": "Website ini adalah platform permainan Sudoku minimalis yang dirancang bersih dan mudah digunakan langsung di browser, di mana kamu bisa memilih tingkat kesulitan mulai dari Easy hingga Expert+ untuk mengasah logika dengan pilihan tema tampilan yang nyaman di mata.",
+    "link": "https://sudoku-two-omega.vercel.app/",
+    "image_url": "/portfolio-content/images/1fa632396614b6ae724826adcda7f57ff9b2e9516e06c3e26d8d4336744839e0.jpg",
+    "tech_stack": [
+      "react"
+    ],
+    "order_index": 22,
+    "created_at": "2026-07-05T07:35:18.228894+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/1fa632396614b6ae724826adcda7f57ff9b2e9516e06c3e26d8d4336744839e0.jpg"
+    ],
+    "github_url": "https://github.com/rey-hub1/Sudoku"
+  },
+  {
+    "id": 15,
+    "title": "Mahawaluya Pangestu",
+    "description": "Webiste dokumentasi angakatan sekolah mahawaluya pangestu, Smkn 2 purwakarta",
+    "link": "https://yb-mahawaluya-pangestu.vercel.app/",
+    "image_url": "/portfolio-content/images/07d2292f8e472cb9f75d66ee197c55e2af5bbf5e94591f6a0065a5327c63d16f.jpg",
+    "tech_stack": [
+      "react",
+      "supabase"
+    ],
+    "order_index": 23,
+    "created_at": "2026-07-06T06:49:11.03125+00:00",
+    "status": "normal",
+    "images": [
+      "/portfolio-content/images/07d2292f8e472cb9f75d66ee197c55e2af5bbf5e94591f6a0065a5327c63d16f.jpg",
+      "/portfolio-content/images/b50efe24f0bc0a35b682e586e948739da3997dba96f2a03ede5b37cd264a0f54.jpg",
+      "/portfolio-content/images/c0f400227c779e5504eb3c7ae9263b314ea7da342217e2297a9230a02a272826.jpg",
+      "/portfolio-content/images/fb08152aa31327ffe16fd6446c527907dbca042e06fbe692addadfdbc35d4201.jpg",
+      "/portfolio-content/images/06d6fdeb47ee2273deaff6bba73ef4280f8dd5a28d96ccf5e4daaf9466b2c751.jpg",
+      "/portfolio-content/images/2a2ec10622d2de824c05f85ead9a59f4382ee142df34ecf4dfc803e6b2dfcd67.jpg"
+    ],
+    "github_url": "https://github.com/rey-hub1/yb"
+  },
+  {
+    "id": 5,
+    "title": "SAA SMEKDA",
+    "description": "Ini adalah Portal Siswa SMKN 2 Purwakarta, sebuah platform digital terpadu yang dirancang untuk mempermudah siswa dalam memantau seluruh aktivitas akademik secara praktis, mulai dari akses jadwal pelajaran harian, manajemen tugas dan ujian, hingga pengecekan data absensi dan nilai, sehingga kamu bisa tetap up-to-date dengan segala informasi dan pengumuman sekolah langsung dari satu dasbor yang ringkas.",
+    "link": "",
+    "image_url": "/portfolio-content/images/5c321f828a68466c0a80d5e8df7fc67e4aeb43e9d0f42af5a76915de499ad5a2.jpg",
+    "tech_stack": [
+      "laravel",
+      "react"
+    ],
+    "order_index": 24,
+    "created_at": "2026-07-01T15:02:25.515838+00:00",
+    "status": "private",
+    "images": [
+      "/portfolio-content/images/5c321f828a68466c0a80d5e8df7fc67e4aeb43e9d0f42af5a76915de499ad5a2.jpg"
+    ],
+    "github_url": null
+  }
+]
