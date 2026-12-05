@@ -13,6 +13,7 @@ export default function AdminLogin() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!supabase) return;
     setLoading(true);
 
     const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -53,7 +54,8 @@ export default function AdminLogin() {
           required
           className="w-full bg-transparent border border-line rounded-lg px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none transition-colors"
         />
-        <Button type="submit" disabled={loading} className="w-full justify-center">
+        {!supabase && <p className="text-sm text-muted">Konfigurasi Supabase diperlukan untuk login admin.</p>}
+        <Button type="submit" disabled={loading || !supabase} className="w-full justify-center">
           {loading ? "Signing in..." : "Sign In"}
         </Button>
       </form>

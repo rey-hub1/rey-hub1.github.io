@@ -1,7 +1,8 @@
 import HeroSection from "../Components/sections/HeroSection";
-import AboutSection from "../Components/sections/AboutSection";
+import ExperienceSection from "../Components/sections/ExperienceSection";
 import ProjectsSection from "../Components/sections/ProjectsSection";
 import ContactSection from "../Components/sections/ContactSection";
+import CertificateSection from "../Components/sections/CertificateSection";
 import ScrollProgress from "../Components/ScrollProgress";
 
 function Home() {
@@ -9,8 +10,9 @@ function Home() {
     <div className="text-ink relative min-w-[100vw]">
       <ScrollProgress />
       <HeroSection />
-      <AboutSection />
       <ProjectsSection />
+      <ExperienceSection />
+      <CertificateSection />
       <ContactSection />
     </div>
   );

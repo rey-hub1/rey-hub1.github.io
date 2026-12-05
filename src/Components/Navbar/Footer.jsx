@@ -3,15 +3,10 @@ import { Button } from "../Button/Button";
 const navigation = [
   { name: "Home", id: "home" },
   { name: "Projects", id: "projects" },
-  { name: "About Me", id: "about" },
   { name: "Contact", id: "contact" },
 ];
 
 export default function Footer() {
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <footer className="border-t border-line bg-bg text-ink transition-colors duration-300">
       {/* CTA Section */}
@@ -22,7 +17,7 @@ export default function Footer() {
         <p className="mt-4 text-muted">
           Reach out if you have a project in mind.
         </p>
-        <Button className="mt-8 mx-auto" onClick={() => scrollTo("contact")}>
+        <Button className="mt-8 mx-auto" href="#contact">
           Contact Me
         </Button>
       </div>

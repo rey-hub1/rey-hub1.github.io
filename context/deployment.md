@@ -1,6 +1,6 @@
-# Deployment: GitHub Pages + clean URLs
+# Deployment on GitHub Pages and Vercel
 
-Site deploys to `https://rey-hub1.github.io/` or custom domain. Uses BrowserRouter (no `#` in URLs).
+The portfolio uses BrowserRouter. It deploys to GitHub Pages at `https://rey-hub1.github.io/` and to the `portfolio-reyno` project on Vercel.
 
 ## Key files
 - `vite.config.js` — `base: "/"`
@@ -9,6 +9,7 @@ Site deploys to `https://rey-hub1.github.io/` or custom domain. Uses BrowserRout
 - `index.html` — inline decoder script in `<head>`, runs before `main.jsx` mounts
 - `.github/workflows/main.yml` — Actions build+deploy on push to `V2`
 - `package.json` — `npm run deploy` (gh-pages -d dist)
+- `vercel.json` — Vite preset and SPA rewrite for direct links on Vercel
 
 ## How it works
 1. GitHub Pages serves `404.html` for any unknown path (e.g. `/admin` on refresh).

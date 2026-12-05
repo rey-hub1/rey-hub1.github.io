@@ -52,7 +52,7 @@ export default function ProjectCard({ project, onClick, index = 0 }) {
           <img
             src={cover}
             alt={project.title}
-            className="cursor-target w-full h-full object-contain"
+            className="w-full h-full object-contain"
             loading="lazy"
           />
         ) : (
@@ -71,7 +71,7 @@ export default function ProjectCard({ project, onClick, index = 0 }) {
               target="_blank"
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
-              aria-label="Lihat source code di GitHub"
+              aria-label={`Lihat ${project.title} di GitHub`}
               className="cursor-target shrink-0 text-line hover:text-accent transition-colors mt-1"
             >
               <FiGithub size={16} />

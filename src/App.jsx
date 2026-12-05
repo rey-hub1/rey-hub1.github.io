@@ -1,4 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import Navbar from "./Components/Navbar/Navbar";
 import "./App.css";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -16,6 +18,8 @@ export default function App() {
   const { theme } = useTheme();
   const reduceMotion = useReducedMotion();
   const [loading, setLoading] = useState(true);
+  const lenisRef = useRef(null);
+  const isHome = location.pathname === "/";
 
   const isDark = theme === "dark";
 
@@ -24,8 +28,53 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [reduceMotion]);
 
+  useEffect(() => {
+    if (!isHome) return;
+
+    const lenis = new Lenis({
+      autoRaf: true,
+      allowNestedScroll: true,
+      virtualScroll: () => document.body.style.overflow !== "hidden",
+    });
+    lenisRef.current = lenis;
+
+    const initialTarget = document.getElementById(window.location.hash.slice(1));
+    if (initialTarget) lenis.scrollTo(initialTarget, { immediate: true });
+
+    const resetScroll = () => lenis.reset();
+    window.addEventListener("popstate", resetScroll);
+    return () => {
+      window.removeEventListener("popstate", resetScroll);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, [isHome]);
+
+  const scrollToSection = (event) => {
+    const lenis = lenisRef.current;
+    if (
+      !lenis || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+    ) return;
+
+    const link = event.target.closest("a[href^='#']");
+    const hash = link?.hash;
+    if (!hash || link.target || link.hasAttribute("download")) return;
+
+    const section = document.getElementById(hash.slice(1));
+    if (section?.tagName !== "SECTION") return;
+
+    event.preventDefault();
+    if (window.location.hash !== hash) {
+      window.history.pushState(window.history.state, "", hash);
+    }
+    section.focus({ preventScroll: true });
+    lenis.reset();
+    lenis.scrollTo(section);
+  };
+
   return (
-    <div className="font-sans bg-bg text-ink overflow-x-hidden relative min-h-screen">
+    <div className="font-sans bg-bg text-ink overflow-x-hidden relative min-h-screen" onClick={scrollToSection}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-ink focus:text-bg focus:border-2 focus:border-accent focus:font-display focus:uppercase focus:tracking-widest focus:text-xs focus:no-underline"

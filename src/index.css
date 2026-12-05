@@ -22,8 +22,18 @@
   --accent-soft: 152 35% 14%;
 }
 
-html {
-  scroll-behavior: smooth;
+.pixel-studio-grid {
+  --pixel-studio-bg: hsl(150 17% 9%);
+  --pixel-studio-ink: hsl(105 28% 94%);
+  --pixel-studio-muted: hsl(131 12% 74%);
+  --pixel-studio-rule: hsl(146 17% 36%);
+  --pixel-studio-accent: hsl(123 62% 74%);
+  --pixel-studio-grid-line: hsl(140 24% 52% / 0.12);
+  background-color: var(--pixel-studio-bg);
+  background-image:
+    linear-gradient(var(--pixel-studio-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pixel-studio-grid-line) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

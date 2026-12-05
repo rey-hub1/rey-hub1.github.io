@@ -8,7 +8,7 @@ import StaggeredMenu from "../StaggeredMenu/StaggeredMenu";
 const navigation = [
     { name: "Home", id: "home" },
     { name: "Projects", id: "projects" },
-    { name: "About Me", id: "about" },
+    { name: "Certificate", id: "certificate" },
     { name: "Contact", id: "contact" },
 ];
 

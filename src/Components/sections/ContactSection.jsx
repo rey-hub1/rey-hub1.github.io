@@ -71,6 +71,7 @@ export default function ContactSection() {
     return (
         <section
             id="contact"
+            tabIndex={-1}
             className="bg-bg text-ink py-24 md:py-32 lg:py-40 transition-colors duration-300"
         >
             <ToastContainer />

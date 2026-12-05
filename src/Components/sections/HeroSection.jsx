@@ -1,12 +1,29 @@
 import { useEffect, useState } from "react";
-import { Button } from "../Button/Button";
-import ShuffleText from "../ShuffleText";
+import { Link, useSearchParams } from "react-router-dom";
 import { supabase } from "../../lib/supabaseClient";
+import styles from "./HeroSection.module.css";
+
+const variants = {
+  editorial: "Editorial",
+  pixel: "Pixel Studio",
+  portrait: "Portrait",
+};
+
+const socialLinks = [
+  { label: "GitHub", href: "https://github.com/reyyn23" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/reyno-nawfal-ghaisan-7a9b68341/" },
+  { label: "Instagram", href: "https://www.instagram.com/reyyn23/" },
+];
 
 const HeroSection = () => {
+  const [params] = useSearchParams();
+  const requestedVariant = import.meta.env.DEV ? params.get("hero") : null;
+  const showPreview = import.meta.env.DEV && Object.hasOwn(variants, requestedVariant);
+  const variant = showPreview ? requestedVariant : "pixel";
   const [cvUrl, setCvUrl] = useState("");
 
   useEffect(() => {
+    if (!supabase) return;
     const fetchCv = async () => {
       const { data, error } = await supabase
         .from("site_settings")
@@ -20,39 +37,71 @@ const HeroSection = () => {
     fetchCv();
   }, []);
 
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <section
-      id="home"
-      className="flex flex-col justify-center min-h-[90vh] max-w-6xl mx-auto px-6 md:px-12 py-24 md:py-32 lg:py-40"
-    >
-      <p className="font-display italic text-accent text-lg md:text-xl mb-6 transition-colors duration-300">
-        Hello, I&apos;m
-      </p>
+    <section id="home" tabIndex={-1} className={styles.section} data-hero-variant={variant}>
+      {variant === "editorial" && (
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+        />
+      )}
+      {showPreview && (
+        <nav className={styles.switcher} aria-label="Hero design variations">
+          <span className={styles.switcherLabel}>Hero preview</span>
+          {Object.entries(variants).map(([key, label]) => {
+            const nextParams = new URLSearchParams(params);
+            nextParams.set("hero", key);
+            return (
+              <Link key={key} to={`?${nextParams}`} aria-current={variant === key ? "page" : undefined}>
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
 
-      <h1 className="font-display text-ink text-5xl sm:text-6xl md:text-8xl leading-[1.05] tracking-tight transition-colors duration-300">
-        <ShuffleText text="Reyno Nawfal" duration={1000} />
-        <br />
-        <ShuffleText text="Ghaisan" duration={1000} delay={500} className="italic text-accent" />
-      </h1>
-
-      <p className="text-muted text-base md:text-lg max-w-xl mt-8 leading-relaxed transition-colors duration-300">
-        A fresh Software Engineering graduate from SMK 2 Purwakarta, all in
-        on AI. I love building websites, exploring AI and LLMs, and making
-        content — from AI content generators to YouTube Shorts. Always
-        learning, always shipping.
-      </p>
-
-      <div className="flex flex-wrap gap-4 mt-12">
-        <Button onClick={scrollToContact}>Contact Me</Button>
-        {cvUrl && (
-          <Button variant="outline" cv={cvUrl}>
-            Download CV
-          </Button>
+      <div className={`${styles.hero}${variant === "pixel" ? " pixel-studio-grid" : ""}`}>
+        {variant === "pixel" && (
+          <div className={styles.windowBar} aria-hidden="true">
+            <span>reyyn23 / portfolio</span>
+            <span className={styles.windowControls}><i /><i /><i /></span>
+          </div>
         )}
+
+        <header className={styles.heading}>
+          <p className={styles.role}>Software Developer</p>
+          <h1 className={styles.name}>Reyno Nawfal <span>Ghaisan</span></h1>
+        </header>
+
+        <div className={styles.photo}>
+          <img src="/images/about1.webp" width={956} height={956} alt="Reyno Nawfal Ghaisan" />
+        </div>
+
+        <div className={styles.details}>
+          <p className={styles.bio}>
+            I studied Software Engineering at SMK 2 Purwakarta and have spent four
+            years building for the web. I work with Python, React, Laravel, and
+            Supabase, and explore how AI and LLMs can help people create content.
+          </p>
+          <div className={styles.actions}>
+            <a href="#projects" className={styles.primary}>See My Work <span aria-hidden="true">↘</span></a>
+            <a href="#contact" className={styles.secondary}>Contact Me</a>
+            {cvUrl && (
+              <a href={cvUrl} download="Reyno-Nawfal-CV.pdf" rel="noopener" className={styles.secondary}>
+                Download CV
+              </a>
+            )}
+          </div>
+          <ul className={styles.socials} aria-label="Social profiles">
+            {socialLinks.map(({ label, href }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  {label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -4,16 +4,19 @@ import { ToastContainer, toast, Slide } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { ClipLoader } from "react-spinners";
 import { supabase } from "../../lib/supabaseClient";
+import { canEditPortfolio, editPortfolio, readPortfolio } from "../../lib/portfolioContent";
 import ProjectForm from "../../Components/Admin/ProjectForm";
 import ProjectTable from "../../Components/Admin/ProjectTable";
 import ExperienceForm from "../../Components/Admin/ExperienceForm";
 import ExperienceTable from "../../Components/Admin/ExperienceTable";
+import CertificateForm from "../../Components/Admin/CertificateForm";
+import CertificateTable from "../../Components/Admin/CertificateTable";
 import SettingsForm from "../../Components/Admin/SettingsForm";
 import ThemeToggle from "../../Components/ThemeToggle";
 import { Button } from "../../Components/Button/Button";
 
 export default function AdminDashboard() {
-  const [tab, setTab] = useState("projects");
+  const [tab, setTab] = useState(canEditPortfolio ? "projects" : "experience");
 
   const [projects, setProjects] = useState([]);
   const [loadingProjects, setLoadingProjects] = useState(true);
@@ -23,16 +26,17 @@ export default function AdminDashboard() {
   const [loadingExperiences, setLoadingExperiences] = useState(true);
   const [editingExperience, setEditingExperience] = useState(null);
 
+  const [certificates, setCertificates] = useState([]);
+  const [loadingCertificates, setLoadingCertificates] = useState(true);
+  const [editingCertificate, setEditingCertificate] = useState(null);
+
   const [settings, setSettings] = useState(null);
 
   const navigate = useNavigate();
 
   const fetchProjects = async () => {
     setLoadingProjects(true);
-    const { data, error } = await supabase
-      .from("projects")
-      .select("*")
-      .order("order_index", { ascending: true });
+    const { data, error } = await readPortfolio("projects");
 
     if (error) {
       toast.error(error.message, { position: "bottom-center", theme: "dark", transition: Slide });
@@ -57,6 +61,18 @@ export default function AdminDashboard() {
     setLoadingExperiences(false);
   };
 
+  const fetchCertificates = async () => {
+    setLoadingCertificates(true);
+    const { data, error } = await readPortfolio("certificates");
+
+    if (error) {
+      toast.error(error.message, { position: "bottom-center", theme: "dark", transition: Slide });
+    } else {
+      setCertificates(data || []);
+    }
+    setLoadingCertificates(false);
+  };
+
   const fetchSettings = async () => {
     const { data, error } = await supabase
       .from("site_settings")
@@ -68,17 +84,20 @@ export default function AdminDashboard() {
   };
 
   useEffect(() => {
-    fetchProjects();
+    if (canEditPortfolio) {
+      fetchProjects();
+      fetchCertificates();
+    }
     fetchExperiences();
     fetchSettings();
   }, []);
 
-  const handleProjectSubmit = async (values) => {
-    const action = editingProject
-      ? supabase.from("projects").update(values).eq("id", editingProject.id)
-      : supabase.from("projects").insert(values);
-
-    const { error } = await action;
+  const handleProjectSubmit = async (values, images) => {
+    const { error } = await editPortfolio("projects", {
+      action: "save",
+      id: editingProject?.id,
+      values,
+    }, images);
 
     if (error) {
       toast.error(error.message, { position: "bottom-center", theme: "dark", transition: Slide });
@@ -92,16 +111,7 @@ export default function AdminDashboard() {
   };
 
   const handleProjectReorder = async (project, direction) => {
-    const i = projects.findIndex((p) => p.id === project.id);
-    const j = direction === "up" ? i - 1 : i + 1;
-    if (j < 0 || j >= projects.length) return;
-
-    const reordered = [...projects];
-    [reordered[i], reordered[j]] = [reordered[j], reordered[i]];
-
-    const { error } = await supabase.from("projects").upsert(
-      reordered.map((p, index) => ({ id: p.id, order_index: index }))
-    );
+    const { error } = await editPortfolio("projects", { action: "move", id: project.id, direction });
 
     if (error) {
       toast.error(error.message, { position: "bottom-center", theme: "dark", transition: Slide });
@@ -114,7 +124,7 @@ export default function AdminDashboard() {
   const handleProjectDelete = async (project) => {
     if (!window.confirm(`Hapus project "${project.title}"?`)) return;
 
-    const { error } = await supabase.from("projects").delete().eq("id", project.id);
+    const { error } = await editPortfolio("projects", { action: "delete", id: project.id });
 
     if (error) {
       toast.error(error.message, { position: "bottom-center", theme: "dark", transition: Slide });
@@ -157,6 +167,49 @@ export default function AdminDashboard() {
     fetchExperiences();
   };
 
+  const handleCertificateSubmit = async (values, images) => {
+    const { error } = await editPortfolio("certificates", {
+      action: "save",
+      id: editingCertificate?.id,
+      values,
+    }, images);
+
+    if (error) {
+      toast.error(error.message, { position: "bottom-center", theme: "dark", transition: Slide });
+      return false;
+    }
+
+    toast.success(editingCertificate ? "Certificate updated" : "Certificate added", { position: "bottom-center", theme: "dark", transition: Slide });
+    setEditingCertificate(null);
+    fetchCertificates();
+    return true;
+  };
+
+  const handleCertificateReorder = async (cert, direction) => {
+    const { error } = await editPortfolio("certificates", { action: "move", id: cert.id, direction });
+
+    if (error) {
+      toast.error(error.message, { position: "bottom-center", theme: "dark", transition: Slide });
+      return;
+    }
+
+    fetchCertificates();
+  };
+
+  const handleCertificateDelete = async (cert) => {
+    if (!window.confirm(`Hapus certificate "${cert.title}"?`)) return;
+
+    const { error } = await editPortfolio("certificates", { action: "delete", id: cert.id });
+
+    if (error) {
+      toast.error(error.message, { position: "bottom-center", theme: "dark", transition: Slide });
+      return;
+    }
+
+    toast.success("Certificate deleted", { position: "bottom-center", theme: "dark", transition: Slide });
+    fetchCertificates();
+  };
+
   const handleSettingsSubmit = async (values) => {
     const { error } = await supabase.from("site_settings").update(values).eq("id", 1);
 
@@ -191,16 +244,27 @@ export default function AdminDashboard() {
       </div>
 
       <div className="flex flex-wrap gap-3 mb-8">
-        <Button variant={tab === "projects" ? "solid" : "outline"} onClick={() => setTab("projects")}>
-          Projects
-        </Button>
+        {canEditPortfolio && (
+          <Button variant={tab === "projects" ? "solid" : "outline"} onClick={() => setTab("projects")}>
+            Projects
+          </Button>
+        )}
         <Button variant={tab === "experience" ? "solid" : "outline"} onClick={() => setTab("experience")}>
           Experience
         </Button>
+        {canEditPortfolio && (
+          <Button variant={tab === "certificates" ? "solid" : "outline"} onClick={() => setTab("certificates")}>
+            Certificates
+          </Button>
+        )}
         <Button variant={tab === "settings" ? "solid" : "outline"} onClick={() => setTab("settings")}>
           Settings
         </Button>
       </div>
+
+      {!canEditPortfolio && (
+        <p className="mb-6 text-sm text-muted">Proyek dan sertifikat bisa diedit dari dashboard lokal saat Vite berjalan dengan <code>npm run dev</code>.</p>
+      )}
 
       {tab === "settings" ? (
         <SettingsForm settings={settings} onSubmit={handleSettingsSubmit} />
@@ -225,6 +289,31 @@ export default function AdminDashboard() {
                 onEdit={setEditingProject}
                 onDelete={handleProjectDelete}
                 onReorder={handleProjectReorder}
+              />
+            )}
+          </div>
+        </div>
+      ) : tab === "certificates" ? (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-1">
+            <CertificateForm
+              initialValues={editingCertificate}
+              onSubmit={handleCertificateSubmit}
+              onCancel={() => setEditingCertificate(null)}
+            />
+          </div>
+
+          <div className="lg:col-span-2">
+            {loadingCertificates ? (
+              <div className="flex justify-center py-16">
+                <ClipLoader color="#22c55e" />
+              </div>
+            ) : (
+              <CertificateTable
+                certificates={certificates}
+                onEdit={setEditingCertificate}
+                onDelete={handleCertificateDelete}
+                onReorder={handleCertificateReorder}
               />
             )}
           </div>

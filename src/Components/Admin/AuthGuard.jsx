@@ -7,6 +7,7 @@ export default function AuthGuard({ children }) {
   const [session, setSession] = useState(undefined);
 
   useEffect(() => {
+    if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
     });
@@ -17,6 +18,10 @@ export default function AuthGuard({ children }) {
 
     return () => listener.subscription.unsubscribe();
   }, []);
+
+  if (!supabase) {
+    return <Navigate to="/admin/login" replace />;
+  }
 
   if (session === undefined) {
     return (

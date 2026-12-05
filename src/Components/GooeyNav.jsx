@@ -117,13 +117,10 @@ const GooeyNav = ({
     }
   };
 
-  const handleKeyDown = (e, index) => {
-    if (e.key === 'Enter' || e.key === ' ') {
+  const handleKeyDown = (e) => {
+    if (e.key === ' ') {
       e.preventDefault();
-      const liEl = e.currentTarget.parentElement;
-      if (liEl) {
-        handleClick({ currentTarget: liEl }, index);
-      }
+      e.currentTarget.click();
     }
   };
 
@@ -152,7 +149,7 @@ const GooeyNav = ({
         <ul ref={navRef}>
           {items.map((item, index) => (
             <li key={index} className={activeIndex === index ? 'active' : ''}>
-              <a className="cursor-target" href={item.href} onClick={e => handleClick(e, index)} onKeyDown={e => handleKeyDown(e, index)}>
+              <a className="cursor-target" href={item.href} onClick={e => handleClick(e, index)} onKeyDown={handleKeyDown}>
                 {item.label}
               </a>
             </li>

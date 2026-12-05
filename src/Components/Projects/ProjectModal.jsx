@@ -182,7 +182,7 @@ export default function ProjectModal({ project, onClose, index, total }) {
                       className="w-fit"
                     >
                       <Button variant="outline">
-                        <FiGithub /> Source Code
+                        <FiGithub /> GitHub
                       </Button>
                     </a>
                   )}

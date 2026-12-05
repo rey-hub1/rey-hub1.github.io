@@ -44,9 +44,7 @@ const TargetCursor = ({
   const dotRef = useRef(null);
   const containingBlockRef = useRef(null);
 
-  const isActiveRef = useRef(false);
   const targetCornerPositionsRef = useRef(null);
-  const tickerFnRef = useRef(null);
   const activeStrengthRef = useRef(0);
 
   const isMobile = useMemo(() => {
@@ -87,21 +85,17 @@ const TargetCursor = ({
     }
 
     const cursor = cursorRef.current;
-    cornersRef.current = cursor.querySelectorAll('.target-cursor-corner');
+    const dot = dotRef.current;
+    const corners = cursor.querySelectorAll('.target-cursor-corner');
+    cornersRef.current = corners;
 
     containingBlockRef.current = getContainingBlock(cursor);
     const getOffset = () => getContainingBlockOffset(containingBlockRef.current);
 
     let activeTarget = null;
-    let currentLeaveHandler = null;
+    let pointerPosition = null;
+    let scrollFrame = null;
     let resumeTimeout = null;
-
-    const cleanupTarget = target => {
-      if (currentLeaveHandler) {
-        target.removeEventListener('mouseleave', currentLeaveHandler);
-      }
-      currentLeaveHandler = null;
-    };
 
     const initialOffset = getOffset();
     gsap.set(cursor, {
@@ -149,19 +143,6 @@ const TargetCursor = ({
       });
     };
 
-    tickerFnRef.current = tickerFn;
-
-    const moveHandler = e => moveCursor(e.clientX, e.clientY);
-    window.addEventListener('mousemove', moveHandler);
-
-    const scrollHandler = () => {
-      if (!activeTarget) return;
-      if (currentLeaveHandler) {
-        currentLeaveHandler();
-      }
-    };
-    window.addEventListener('scroll', scrollHandler, { passive: true });
-
     const mouseDownHandler = () => {
       if (!dotRef.current) return;
       gsap.to(dotRef.current, { scale: 0.7, duration: 0.3 });
@@ -177,130 +158,147 @@ const TargetCursor = ({
     window.addEventListener('mousedown', mouseDownHandler);
     window.addEventListener('mouseup', mouseUpHandler);
 
-    const enterHandler = e => {
-      const directTarget = e.target;
-      const allTargets = [];
-      let current = directTarget;
-      while (current && current !== document.body) {
-        if (current.matches(targetSelector)) {
-          allTargets.push(current);
-        }
-        current = current.parentElement;
-      }
-      const target = allTargets[0] || null;
-      if (!target || !cursorRef.current || !cornersRef.current) return;
-      if (activeTarget === target) return;
-      if (activeTarget) {
-        cleanupTarget(activeTarget);
-      }
-      if (resumeTimeout) {
-        clearTimeout(resumeTimeout);
-        resumeTimeout = null;
-      }
-
-      activeTarget = target;
-      const corners = Array.from(cornersRef.current);
-      corners.forEach(corner => gsap.killTweensOf(corner));
-      gsap.killTweensOf(cursorRef.current, 'rotation');
-      spinTl.current?.pause();
-      gsap.set(cursorRef.current, { rotation: 0 });
-
+    const updateTargetCorners = target => {
       const rect = target.getBoundingClientRect();
       const { borderWidth, cornerSize } = constants;
       const { x: offsetX, y: offsetY } = getOffset();
-      const cursorX = gsap.getProperty(cursorRef.current, 'x');
-      const cursorY = gsap.getProperty(cursorRef.current, 'y');
+      const left = rect.left - borderWidth - offsetX;
+      const right = rect.right + borderWidth - cornerSize - offsetX;
+      const top = rect.top - borderWidth - offsetY;
+      const bottom = rect.bottom + borderWidth - cornerSize - offsetY;
 
       targetCornerPositionsRef.current = [
-        { x: rect.left - borderWidth - offsetX, y: rect.top - borderWidth - offsetY },
-        { x: rect.right + borderWidth - cornerSize - offsetX, y: rect.top - borderWidth - offsetY },
-        { x: rect.right + borderWidth - cornerSize - offsetX, y: rect.bottom + borderWidth - cornerSize - offsetY },
-        { x: rect.left - borderWidth - offsetX, y: rect.bottom + borderWidth - cornerSize - offsetY }
+        { x: left, y: top },
+        { x: right, y: top },
+        { x: right, y: bottom },
+        { x: left, y: bottom }
       ];
-
-      isActiveRef.current = true;
-      gsap.ticker.add(tickerFnRef.current);
-
-      gsap.to(activeStrengthRef, { current: 1, duration: hoverDuration, ease: 'power2.out' });
-
-      corners.forEach((corner, i) => {
-        gsap.to(corner, {
-          x: targetCornerPositionsRef.current[i].x - cursorX,
-          y: targetCornerPositionsRef.current[i].y - cursorY,
-          duration: 0.2,
-          ease: 'power2.out'
-        });
-      });
-
-      const leaveHandler = () => {
-        gsap.ticker.remove(tickerFnRef.current);
-        isActiveRef.current = false;
-        targetCornerPositionsRef.current = null;
-        gsap.set(activeStrengthRef, { current: 0, overwrite: true });
-        activeTarget = null;
-        if (cornersRef.current) {
-          const corners = Array.from(cornersRef.current);
-          gsap.killTweensOf(corners);
-          const { cornerSize } = constants;
-          const positions = [
-            { x: -cornerSize * 1.5, y: -cornerSize * 1.5 },
-            { x: cornerSize * 0.5, y: -cornerSize * 1.5 },
-            { x: cornerSize * 0.5, y: cornerSize * 0.5 },
-            { x: -cornerSize * 1.5, y: cornerSize * 0.5 }
-          ];
-          const tl = gsap.timeline();
-          corners.forEach((corner, index) => {
-            tl.to(corner, { x: positions[index].x, y: positions[index].y, duration: 0.3, ease: 'power3.out' }, 0);
-          });
-        }
-        resumeTimeout = setTimeout(() => {
-          if (!activeTarget && cursorRef.current && spinTl.current) {
-            const currentRotation = gsap.getProperty(cursorRef.current, 'rotation');
-            const normalizedRotation = currentRotation % 360;
-            spinTl.current.kill();
-            spinTl.current = gsap
-              .timeline({ repeat: -1 })
-              .to(cursorRef.current, { rotation: '+=360', duration: spinDuration, ease: 'none' });
-            gsap.to(cursorRef.current, {
-              rotation: normalizedRotation + 360,
-              duration: spinDuration * (1 - normalizedRotation / 360),
-              ease: 'none',
-              onComplete: () => {
-                spinTl.current?.restart();
-              }
-            });
-          }
-          resumeTimeout = null;
-        }, 50);
-        cleanupTarget(target);
-      };
-      currentLeaveHandler = leaveHandler;
-      target.addEventListener('mouseleave', leaveHandler);
     };
 
-    window.addEventListener('mouseover', enterHandler, { passive: true });
+    const releaseTarget = () => {
+      gsap.ticker.remove(tickerFn);
+      targetCornerPositionsRef.current = null;
+      gsap.set(activeStrengthRef, { current: 0, overwrite: true });
+      gsap.killTweensOf(cornersRef.current);
+      const { cornerSize } = constants;
+      const near = -cornerSize * 1.5;
+      const far = cornerSize * 0.5;
+      const positions = [[near, near], [far, near], [far, far], [near, far]];
+      const tl = gsap.timeline();
+      cornersRef.current.forEach((corner, index) => {
+        const [x, y] = positions[index];
+        tl.to(corner, { x, y, duration: 0.3, ease: 'power3.out' }, 0);
+      });
+
+      resumeTimeout = setTimeout(() => {
+        const normalizedRotation = gsap.getProperty(cursor, 'rotation') % 360;
+        createSpinTimeline();
+        spinTl.current.pause();
+        gsap.to(cursor, {
+          rotation: normalizedRotation + 360,
+          duration: spinDuration * (1 - normalizedRotation / 360),
+          ease: 'none',
+          onComplete: () => spinTl.current?.restart()
+        });
+        resumeTimeout = null;
+      }, 50);
+    };
+
+    const setTarget = target => {
+      if (target === activeTarget) return;
+      activeTarget = target;
+
+      if (!target) {
+        releaseTarget();
+        return;
+      }
+
+      if (resumeTimeout !== null) {
+        clearTimeout(resumeTimeout);
+        resumeTimeout = null;
+      }
+      gsap.killTweensOf(cornersRef.current);
+      gsap.killTweensOf(cursor, 'rotation');
+      spinTl.current?.pause();
+      gsap.set(cursor, { rotation: 0 });
+
+      updateTargetCorners(target);
+      gsap.ticker.add(tickerFn);
+      gsap.to(activeStrengthRef, { current: 1, duration: hoverDuration, ease: 'power2.out', overwrite: true });
+    };
+
+    const findTarget = element => element instanceof Element ? element.closest(targetSelector) : null;
+
+    const moveHandler = event => {
+      pointerPosition = { x: event.clientX, y: event.clientY };
+      moveCursor(pointerPosition.x, pointerPosition.y);
+      setTarget(findTarget(event.target));
+    };
+
+    const mouseOverHandler = event => {
+      pointerPosition = { x: event.clientX, y: event.clientY };
+      setTarget(findTarget(event.target));
+    };
+
+    const clearPointer = () => {
+      pointerPosition = null;
+      setTarget(null);
+    };
+
+    const mouseOutHandler = event => {
+      if (!event.relatedTarget) clearPointer();
+    };
+
+    const scrollHandler = () => {
+      if (!pointerPosition || scrollFrame !== null) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = null;
+        if (!pointerPosition) return;
+
+        const { x, y } = pointerPosition;
+        if (containingBlockRef.current) {
+          const offset = getOffset();
+          gsap.killTweensOf(cursor, 'x,y');
+          gsap.set(cursor, { x: x - offset.x, y: y - offset.y });
+        }
+
+        // Content can move under a stationary pointer, including in a scrollable modal.
+        const target = findTarget(document.elementFromPoint(x, y));
+        if (target && target === activeTarget) {
+          updateTargetCorners(target);
+        } else {
+          setTarget(target);
+        }
+      });
+    };
 
     const resizeHandler = () => {
       containingBlockRef.current = getContainingBlock(cursor);
+      scrollHandler();
     };
+
+    window.addEventListener('mousemove', moveHandler, { passive: true });
+    window.addEventListener('mouseover', mouseOverHandler, { passive: true });
+    window.addEventListener('mouseout', mouseOutHandler, { passive: true });
+    window.addEventListener('blur', clearPointer);
+    window.addEventListener('scroll', scrollHandler, { capture: true, passive: true });
     window.addEventListener('resize', resizeHandler);
 
     return () => {
-      if (tickerFnRef.current) {
-        gsap.ticker.remove(tickerFnRef.current);
-      }
+      gsap.ticker.remove(tickerFn);
       window.removeEventListener('mousemove', moveHandler);
-      window.removeEventListener('mouseover', enterHandler);
-      window.removeEventListener('scroll', scrollHandler);
+      window.removeEventListener('mouseover', mouseOverHandler);
+      window.removeEventListener('mouseout', mouseOutHandler);
+      window.removeEventListener('blur', clearPointer);
+      window.removeEventListener('scroll', scrollHandler, true);
       window.removeEventListener('resize', resizeHandler);
       window.removeEventListener('mousedown', mouseDownHandler);
       window.removeEventListener('mouseup', mouseUpHandler);
-      if (activeTarget) {
-        cleanupTarget(activeTarget);
-      }
+      if (scrollFrame !== null) cancelAnimationFrame(scrollFrame);
+      if (resumeTimeout !== null) clearTimeout(resumeTimeout);
       spinTl.current?.kill();
+      gsap.killTweensOf([cursor, dot, activeStrengthRef, ...corners]);
       document.body.style.cursor = originalCursor;
-      isActiveRef.current = false;
       targetCornerPositionsRef.current = null;
       activeStrengthRef.current = 0;
     };

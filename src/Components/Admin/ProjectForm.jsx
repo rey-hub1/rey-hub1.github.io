@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Button } from "../Button/Button";
-import { supabase } from "../../lib/supabaseClient";
 import ImageCropModal from "./ImageCropModal";
 
 const emptyForm = {
@@ -9,7 +8,6 @@ const emptyForm = {
   link: "",
   github_url: "",
   tech_stack: "",
-  order_index: 0,
   status: "normal",
 };
 
@@ -30,7 +28,6 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel }) {
         tech_stack: Array.isArray(initialValues.tech_stack)
           ? initialValues.tech_stack.join(", ")
           : "",
-        order_index: initialValues.order_index ?? 0,
         status: initialValues.status || "normal",
       });
       const imgs = Array.isArray(initialValues.images) && initialValues.images.length
@@ -81,44 +78,21 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    let images = [...existingImages];
-
-    if (newFiles.length) {
-      setUploading(true);
-      for (const { file } of newFiles) {
-        const ext = file.name.split(".").pop();
-        const path = `${crypto.randomUUID()}.${ext}`;
-
-        const { error: uploadError } = await supabase.storage
-          .from("project-images")
-          .upload(path, file);
-
-        if (uploadError) {
-          setUploading(false);
-          alert(`Upload gagal: ${uploadError.message}`);
-          return;
-        }
-
-        const { data } = supabase.storage.from("project-images").getPublicUrl(path);
-        images.push(data.publicUrl);
-      }
-      setUploading(false);
-    }
-
+    if (uploading) return;
+    setUploading(true);
     const success = await onSubmit({
       title: form.title,
       description: form.description,
       link: form.link,
       github_url: form.github_url,
-      images,
-      image_url: images[0] || "",
+      images: existingImages,
       tech_stack: form.tech_stack
         .split(",")
         .map((t) => t.trim())
         .filter(Boolean),
-      order_index: Number(form.order_index) || 0,
       status: form.status,
-    });
+    }, newFiles.map(({ file }) => file));
+    setUploading(false);
 
     if (success && !initialValues) {
       setForm(emptyForm);
@@ -166,7 +140,7 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel }) {
         name="github_url"
         value={form.github_url}
         onChange={handleChange}
-        placeholder="GitHub Link (open source, opsional)"
+        placeholder="GitHub Link (source atau showcase, opsional)"
         className={inputClasses}
       />
 
@@ -216,7 +190,8 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel }) {
         className={inputClasses}
       />
       <p className="text-xs text-muted">
-        Order: #{form.order_index} — atur urutan lewat panah naik/turun di tabel.
+        {initialValues ? `Urutan #${initialValues.order_index ?? 0}. ` : "Proyek baru ditambahkan di akhir. "}
+        Atur urutan lewat panah naik/turun di tabel.
       </p>
       <select
         name="status"
@@ -231,7 +206,7 @@ export default function ProjectForm({ initialValues, onSubmit, onCancel }) {
 
       <div className="flex gap-3">
         <Button type="submit" disabled={uploading}>
-          {uploading ? "Mengunggah..." : initialValues ? "Simpan" : "Tambah"}
+          {uploading ? "Menyimpan..." : initialValues ? "Simpan" : "Tambah"}
         </Button>
         {initialValues && (
           <Button type="button" variant="outline" onClick={onCancel}>
